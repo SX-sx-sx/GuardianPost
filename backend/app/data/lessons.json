@@ -1,0 +1,470 @@
+[
+  {
+    "id": "kids-1-strangers",
+    "course_id": "kids-scam-basics",
+    "title": "Strangers online aren't always who they say",
+    "age_band": "kids",
+    "duration_min": 5,
+    "sections": [
+      {"heading": "The rule", "body": "If someone you don't know in real life asks for money, photos, or secrets — stop and tell a trusted adult."},
+      {"heading": "Red flags", "body": "They say they're your age but won't video chat. They want to move to a private app. They offer free Robux or V-Bucks if you share a code."},
+      {"heading": "What to do", "body": "Screenshot (don't reply), block, tell a parent or teacher. Real friends don't ask for gift card codes."}
+    ],
+    "key_takeaway": "Never send money or codes to someone you only know online."
+  },
+  {
+    "id": "kids-2-free-stuff",
+    "course_id": "kids-scam-basics",
+    "title": "Too-good-to-be-true prizes",
+    "age_band": "kids",
+    "duration_min": 5,
+    "sections": [
+      {"heading": "The trick", "body": "Scammers promise free phones, game skins, or concert tickets — but first you must \"verify\" with a gift card or password."},
+      {"heading": "Real vs fake", "body": "Real contests come from brands you know, with official websites — never random DMs."},
+      {"heading": "Practice", "body": "If it says ACT NOW or YOU WON, pause. Ask an adult before clicking anything."}
+    ],
+    "key_takeaway": "Free stuff that costs money first is never free."
+  },
+  {
+    "id": "kids-3-ask-adult",
+    "course_id": "kids-scam-basics",
+    "title": "Your adult backup team",
+    "age_band": "kids",
+    "duration_min": 5,
+    "sections": [
+      {"heading": "You're not in trouble", "body": "Telling an adult about a weird message is smart — not snitching."},
+      {"heading": "Who to ask", "body": "Parent, guardian, older sibling, teacher, or school counselor."},
+      {"heading": "Family code word", "body": "Some families pick a secret word so you know a caller is really from home."}
+    ],
+    "key_takeaway": "Asking for help is the fastest way to stay safe."
+  },
+  {
+    "id": "teens-1-phishing",
+    "course_id": "teens-online-traps",
+    "title": "Phishing in your DMs",
+    "age_band": "teens",
+    "duration_min": 8,
+    "sections": [
+      {"heading": "What phishing looks like", "body": "Fake Instagram/TikTok/Snap security alerts, \"your account will be deleted,\" links to login pages that aren't official."},
+      {"heading": "Check the URL", "body": "Real sites use official domains — not instagrarn.com or tik-tok-verify.net."},
+      {"heading": "Enable 2FA", "body": "Two-factor authentication stops most account takeovers even if you slip once."}
+    ],
+    "key_takeaway": "Never log in through a link in a message — open the app yourself."
+  },
+  {
+    "id": "teens-2-jobs",
+    "course_id": "teens-online-traps",
+    "title": "Fake jobs & check scams",
+    "age_band": "teens",
+    "duration_min": 8,
+    "sections": [
+      {"heading": "The setup", "body": "\"Easy work from home — we'll send a check, you buy equipment and wire back the extra.\""},
+      {"heading": "Why it's fake", "body": "The check bounces after you've sent real money. Banks hold you responsible."},
+      {"heading": "Real jobs", "body": "Legitimate employers never ask you to pay upfront or wire money to strangers."}
+    ],
+    "key_takeaway": "If a job pays you before you work, it's probably a scam."
+  },
+  {
+    "id": "teens-3-social",
+    "course_id": "teens-online-traps",
+    "title": "Social engineering & pressure",
+    "age_band": "teens",
+    "duration_min": 8,
+    "sections": [
+      {"heading": "Urgency", "body": "Scammers create fake emergencies — \"send money now or I'll share your photos.\""},
+      {"heading": "Sextortion", "body": "Never send intimate images. If someone threatens you, tell a trusted adult and report — you're a victim, not at fault."},
+      {"heading": "Resources", "body": "Report to the platform, block, and talk to a parent or counselor. NCMEC CyberTipline helps minors."}
+    ],
+    "key_takeaway": "Pressure and secrecy are tools scammers use — break the silence."
+  },
+  {
+    "id": "adults-1-bills",
+    "course_id": "adults-bills-fraud",
+    "title": "Reading bills without panic",
+    "age_band": "adults",
+    "duration_min": 10,
+    "sections": [
+      {"heading": "Legitimate bills", "body": "Named provider, account number (partial), clear due date, normal payment methods — check, portal, autopay."},
+      {"heading": "Fake shutoff threats", "body": "Pay by gift card, wire, or crypto within hours? That's a scam even if they spoof your utility's name."},
+      {"heading": "Verify", "body": "Call the number on your last real bill — not the one on the suspicious notice."}
+    ],
+    "key_takeaway": "Gift cards and wires are never how real utilities collect payment."
+  },
+  {
+    "id": "adults-2-irs",
+    "course_id": "adults-bills-fraud",
+    "title": "IRS & government impersonators",
+    "age_band": "adults",
+    "duration_min": 10,
+    "sections": [
+      {"heading": "What IRS won't do", "body": "Demand immediate payment by gift card, threaten arrest in a first contact, or ask for SSN via text."},
+      {"heading": "Real contact", "body": "IRS starts by mail. You can verify at irs.gov."},
+      {"heading": "Other agencies", "body": "Same rules for SSA, DMV, and court summons — verify through official channels."}
+    ],
+    "key_takeaway": "Government agencies don't demand gift cards — ever."
+  },
+  {
+    "id": "adults-3-subscriptions",
+    "course_id": "adults-bills-fraud",
+    "title": "Subscription & refund traps",
+    "age_band": "adults",
+    "duration_min": 10,
+    "sections": [
+      {"heading": "Fake renewals", "body": "Emails saying your antivirus or Netflix renewed for $399 — with a \"call to cancel\" number."},
+      {"heading": "The play", "body": "Call center asks for remote access to your computer to \"process the refund.\""},
+      {"heading": "Defense", "body": "Log into services directly. Never give remote access to unsolicited callers."}
+    ],
+    "key_takeaway": "Cancel subscriptions only through the official app or website."
+  },
+  {
+    "id": "seniors-1-grandparent",
+    "course_id": "seniors-mail-phone",
+    "title": "Grandparent & emergency scams",
+    "age_band": "seniors",
+    "duration_min": 7,
+    "sections": [
+      {"heading": "The call", "body": "\"Grandma, I'm in jail — don't tell Mom, wire money now.\""},
+      {"heading": "The test", "body": "Ask a question only the real person would know. Hang up and call their known number."},
+      {"heading": "Family plan", "body": "Agree on a code word with grandchildren for real emergencies."}
+    ],
+    "key_takeaway": "Verify before you wire — scammers exploit love and worry."
+  },
+  {
+    "id": "seniors-2-medicare",
+    "course_id": "seniors-mail-phone",
+    "title": "Medicare & medical fraud",
+    "age_band": "seniors",
+    "duration_min": 7,
+    "sections": [
+      {"heading": "Free equipment", "body": "Callers offer \"free\" braces or monitors — they bill Medicare for things you didn't need."},
+      {"heading": "Card requests", "body": "Medicare will never call asking for your full number to \"issue a new card.\""},
+      {"heading": "Review EOBs", "body": "Check Explanation of Benefits statements for charges you don't recognize."}
+    ],
+    "key_takeaway": "Guard your Medicare number like a credit card."
+  },
+  {
+    "id": "seniors-3-prizes",
+    "course_id": "seniors-mail-phone",
+    "title": "Prize letters & sweepstakes",
+    "age_band": "seniors",
+    "duration_min": 6,
+    "sections": [
+      {"heading": "You didn't win", "body": "Official-looking letters saying you won a car — pay a \"processing fee\" first."},
+      {"heading": "Checks included", "body": "Fake check scams: deposit it, send back \"taxes\" — the check bounces."},
+      {"heading": "Simple rule", "body": "You should never pay to receive a prize."}
+    ],
+    "key_takeaway": "Paying to claim a prize means it's not a prize."
+  },
+  {
+    "id": "family-1-rules",
+    "course_id": "family-together",
+    "title": "Household scam rules",
+    "age_band": "family",
+    "duration_min": 12,
+    "sections": [
+      {"heading": "Shared rules", "body": "No gift card payments for strangers. No passwords over the phone. Pause before clicking."},
+      {"heading": "Kid-friendly", "body": "Use a poster: Stop → Think → Ask."},
+      {"heading": "No blame", "body": "Anyone can be tricked. Reporting fast limits damage."}
+    ],
+    "key_takeaway": "Make scam-spotting a family habit, not a lecture."
+  },
+  {
+    "id": "family-2-drills",
+    "course_id": "family-together",
+    "title": "Practice drills at home",
+    "age_band": "family",
+    "duration_min": 12,
+    "sections": [
+      {"heading": "Why drill", "body": "Muscle memory beats panic — like fire drills for fraud."},
+      {"heading": "GuardianPost drills", "body": "Family members can send safe practice scams; discuss answers together."},
+      {"heading": "Debrief", "body": "After each drill: what felt real? what was the tell?"}
+    ],
+    "key_takeaway": "Practice turns awkward conversations into confidence."
+  },
+  {
+    "id": "family-3-plan",
+    "course_id": "family-together",
+    "title": "When something goes wrong",
+    "age_band": "family",
+    "duration_min": 10,
+    "sections": [
+      {"heading": "First hour", "body": "Stop sending money. Screenshot everything. Call your bank if you paid."},
+      {"heading": "Report", "body": "FTC at ReportFraud.ftc.gov, local police for large losses, platform abuse teams."},
+      {"heading": "Support", "body": "Victims need empathy — shame helps scammers win twice."}
+    ],
+    "key_takeaway": "A plan beats panic — write yours on the fridge."
+  },
+  {
+    "id": "all-1-passwords",
+    "course_id": "all-identity",
+    "title": "Passwords & accounts",
+    "age_band": "all",
+    "duration_min": 7,
+    "sections": [
+      {"heading": "Strong & unique", "body": "Use a password manager. Never reuse passwords across sites."},
+      {"heading": "2FA everywhere", "body": "Authenticator apps beat SMS codes when possible."},
+      {"heading": "Recovery", "body": "Set backup emails and codes before you need them."}
+    ],
+    "key_takeaway": "One leaked password shouldn't unlock your whole life."
+  },
+  {
+    "id": "all-2-links",
+    "course_id": "all-identity",
+    "title": "Links, QR codes & downloads",
+    "age_band": "all",
+    "duration_min": 7,
+    "sections": [
+      {"heading": "Hover & inspect", "body": "On desktop, hover links. On phone, long-press. Look for typos in domains."},
+      {"heading": "QR caution", "body": "Stickers over parking meters and menus can point to phishing sites."},
+      {"heading": "Attachments", "body": "Unexpected invoices or \"tracking\" PDFs may install malware."}
+    ],
+    "key_takeaway": "When in doubt, navigate to the site yourself — don't tap the link."
+  },
+  {
+    "id": "all-3-report",
+    "course_id": "all-identity",
+    "title": "Reporting helps everyone",
+    "age_band": "all",
+    "duration_min": 6,
+    "sections": [
+      {"heading": "Why report", "body": "Your report trains filters and warns others — even if you didn't lose money."},
+      {"heading": "Where", "body": "FTC, IC3 (FBI cyber), your carrier for spam texts, platform \"report\" buttons."},
+      {"heading": "GuardianPost", "body": "Checking suspicious messages here helps your family stay aligned."}
+    ],
+    "key_takeaway": "Reporting is civic hygiene — like washing hands for the internet."
+  },
+  {
+    "id": "kids-4-account-theft",
+    "course_id": "kids-gaming-tricks",
+    "title": "Stealing accounts through \"free\" offers",
+    "age_band": "kids",
+    "duration_min": 6,
+    "sections": [
+      {"heading": "The bait", "body": "Sites promise free skins or Robux if you log in with your game account on their page."},
+      {"heading": "What happens", "body": "They capture your password and lock you out — or sell your items."},
+      {"heading": "Safe habit", "body": "Only log in inside the official game or app store. Tell an adult before any \"free\" offer."}
+    ],
+    "key_takeaway": "Real rewards never ask you to type your password on a random website."
+  },
+  {
+    "id": "kids-5-in-app-tricks",
+    "course_id": "kids-gaming-tricks",
+    "title": "Pushy purchases & surprise charges",
+    "age_band": "kids",
+    "duration_min": 5,
+    "sections": [
+      {"heading": "Dark patterns", "body": "Games make \"buy now\" buttons huge and hide that real money is involved."},
+      {"heading": "Parent controls", "body": "Ask to turn on purchase passwords or approval on family devices."},
+      {"heading": "If charged", "body": "Tell an adult immediately — app stores sometimes refund accidental buys."}
+    ],
+    "key_takeaway": "If a game pressures you to buy fast, pause and ask a grown-up."
+  },
+  {
+    "id": "kids-6-streamers",
+    "course_id": "kids-gaming-tricks",
+    "title": "Fake giveaways from \"streamers\"",
+    "age_band": "kids",
+    "duration_min": 5,
+    "sections": [
+      {"heading": "Impersonators", "body": "Fake accounts copy famous streamers and DM winners with links to \"claim\" prizes."},
+      {"heading": "Checkmarks", "body": "On big platforms, verified badges help — but adults should still confirm."},
+      {"heading": "Rule", "body": "Never download unknown apps or send codes because a chat says you're a winner."}
+    ],
+    "key_takeaway": "A DM from someone famous is usually a copycat — verify with an adult."
+  },
+  {
+    "id": "teens-4-crypto",
+    "course_id": "teens-crypto-money",
+    "title": "Crypto hype in your DMs",
+    "age_band": "teens",
+    "duration_min": 8,
+    "sections": [
+      {"heading": "Pump schemes", "body": "\"Buy this coin now — 100x by Friday\" groups often leave late joiners holding worthless tokens."},
+      {"heading": "Recovery scams", "body": "After you lose money, another account offers to \"hack back\" your crypto for a fee."},
+      {"heading": "Reality check", "body": "Legitimate investing doesn't happen in Telegram groups with countdown timers."}
+    ],
+    "key_takeaway": "Urgency plus guaranteed returns is a scam pattern — not an opportunity."
+  },
+  {
+    "id": "teens-5-flips",
+    "course_id": "teens-crypto-money",
+    "title": "Cash App flips & payment scams",
+    "age_band": "teens",
+    "duration_min": 7,
+    "sections": [
+      {"heading": "The promise", "body": "Send $50, get $500 back — screenshots of \"proof\" are easy to fake."},
+      {"heading": "Chargebacks", "body": "Even if money briefly appears, it can vanish when the payment is reversed."},
+      {"heading": "Peer pressure", "body": "Friends sharing \"it worked for me\" may be bots or victims recruiting others."}
+    ],
+    "key_takeaway": "Nobody legitimately multiplies strangers' money on Cash App."
+  },
+  {
+    "id": "teens-6-influencers",
+    "course_id": "teens-crypto-money",
+    "title": "Brand deals that aren't real",
+    "age_band": "teens",
+    "duration_min": 7,
+    "sections": [
+      {"heading": "Fake collabs", "body": "Emails offering sponsorships if you pay a \"shipping fee\" or buy product upfront."},
+      {"heading": "Verify", "body": "Real brands contact through official channels — check domain names carefully."},
+      {"heading": "GuardianPost habit", "body": "Paste suspicious brand emails into Check before paying anything."}
+    ],
+    "key_takeaway": "You should never pay to receive a sponsorship or prize."
+  },
+  {
+    "id": "adults-4-delivery",
+    "course_id": "adults-shopping-delivery",
+    "title": "Package & delivery smishing",
+    "age_band": "adults",
+    "duration_min": 8,
+    "sections": [
+      {"heading": "The text", "body": "\"USPS/FedEx/Amazon: package held — pay $1.99 or update address.\""},
+      {"heading": "The trap", "body": "Links steal card numbers or install malware — you weren't expecting that fee."},
+      {"heading": "Verify", "body": "Open the retailer's app directly or type their URL — never the link in the text."}
+    ],
+    "key_takeaway": "Carriers don't demand small fees by random SMS to release packages."
+  },
+  {
+    "id": "adults-5-marketplace",
+    "course_id": "adults-shopping-delivery",
+    "title": "Marketplace buyer & seller fraud",
+    "age_band": "adults",
+    "duration_min": 9,
+    "sections": [
+      {"heading": "Too cheap", "body": "High-value items far below market price — seller pushes off-platform payment."},
+      {"heading": "Fake escrow", "body": "Custom \"secure payment\" sites that look official but aren't."},
+      {"heading": "Meet safely", "body": "For local sales, meet in public; for shipped goods, use platform protections only."}
+    ],
+    "key_takeaway": "Stay on the platform's payment system until the deal is done."
+  },
+  {
+    "id": "adults-6-refund",
+    "course_id": "adults-shopping-delivery",
+    "title": "Refund & chargeback scams",
+    "age_band": "adults",
+    "duration_min": 8,
+    "sections": [
+      {"heading": "Over-refund", "body": "Caller says they refunded too much — send back the difference before the bank catches it."},
+      {"heading": "Fake portals", "body": "Emails linking to login pages that steal credentials instead of processing refunds."},
+      {"heading": "Real process", "body": "Merchants refund to your original payment method — no gift cards or wire-backs."}
+    ],
+    "key_takeaway": "If someone asks you to return an \"accidental\" refund quickly, it's a scam."
+  },
+  {
+    "id": "seniors-4-contractors",
+    "course_id": "seniors-home-trust",
+    "title": "Door-to-door home repair",
+    "age_band": "seniors",
+    "duration_min": 8,
+    "sections": [
+      {"heading": "The pitch", "body": "\"We were working nearby and noticed your roof/driveway needs urgent work — cash today for a discount.\""},
+      {"heading": "Red flags", "body": "No local license, pressure to pay upfront, no written contract."},
+      {"heading": "Better path", "body": "Get three written quotes from named companies you look up yourself."}
+    ],
+    "key_takeaway": "Legitimate contractors don't demand cash before starting work at your door."
+  },
+  {
+    "id": "seniors-5-charity",
+    "course_id": "seniors-home-trust",
+    "title": "Fake charities & disasters",
+    "age_band": "seniors",
+    "duration_min": 7,
+    "sections": [
+      {"heading": "Emotional hooks", "body": "Scammers exploit hurricanes, wars, and local tragedies with urgent phone appeals."},
+      {"heading": "Verify", "body": "Use Charity Navigator or give through a charity's official website."},
+      {"heading": "Payment", "body": "Never donate with gift cards, wire, or crypto — credit cards offer dispute rights."}
+    ],
+    "key_takeaway": "Give on your timeline through channels you chose — not because a caller rushed you."
+  },
+  {
+    "id": "seniors-6-romance",
+    "course_id": "seniors-home-trust",
+    "title": "Romance & loneliness scams",
+    "age_band": "seniors",
+    "duration_min": 8,
+    "sections": [
+      {"heading": "Long con", "body": "Weeks of caring messages, then a sudden emergency needing money."},
+      {"heading": "Never met", "body": "Excuses to avoid video calls or meeting in person."},
+      {"heading": "Talk openly", "body": "Tell family about new online friends — shame keeps victims isolated."}
+    ],
+    "key_takeaway": "Love that asks for wire transfers or gift cards isn't love — it's fraud."
+  },
+  {
+    "id": "family-4-travel",
+    "course_id": "family-travel-online",
+    "title": "Vacation rental & ticket fraud",
+    "age_band": "family",
+    "duration_min": 12,
+    "sections": [
+      {"heading": "Fake listings", "body": "Copied photos of real homes on unknown sites — pay upfront, arrive to nothing."},
+      {"heading": "Airline tickets", "body": "Social media \"employee discount\" sellers with tickets that don't exist."},
+      {"heading": "Book safe", "body": "Use major platforms with buyer protection; verify listing URLs character by character."}
+    ],
+    "key_takeaway": "If the price is unbelievable, verify the listing through a known booking site."
+  },
+  {
+    "id": "family-5-wifi",
+    "course_id": "family-travel-online",
+    "title": "Airports, hotels & public Wi‑Fi",
+    "age_band": "family",
+    "duration_min": 10,
+    "sections": [
+      {"heading": "Evil twin", "body": "Fake \"Free Airport WiFi\" hotspots that read unencrypted traffic."},
+      {"heading": "VPN & HTTPS", "body": "Use phone data or a VPN for banking; look for the lock icon in the browser."},
+      {"heading": "Kids", "body": "Teach teens not to log into school or bank accounts on café Wi‑Fi without protection."}
+    ],
+    "key_takeaway": "Treat public Wi‑Fi like a crowded room — don't shout passwords."
+  },
+  {
+    "id": "family-6-devices",
+    "course_id": "family-travel-online",
+    "title": "Shared tablets & family accounts",
+    "age_band": "family",
+    "duration_min": 10,
+    "sections": [
+      {"heading": "Shared logins", "body": "One Netflix or Amazon password for everyone increases blast radius if phished."},
+      {"heading": "Profiles", "body": "Separate child accounts with purchase limits where platforms allow."},
+      {"heading": "Lost device", "body": "Know how to remote-wipe family iPads and phones before travel."}
+    ],
+    "key_takeaway": "Shared devices need shared rules — write them where everyone can see."
+  },
+  {
+    "id": "all-4-voice-clone",
+    "course_id": "all-ai-voice",
+    "title": "AI voice clones on the phone",
+    "age_band": "all",
+    "duration_min": 9,
+    "sections": [
+      {"heading": "How it works", "body": "A few seconds of someone's voice online can fuel a convincing fake call."},
+      {"heading": "Family code", "body": "Agree on a question only real family would answer — not something posted publicly."},
+      {"heading": "Hang up", "body": "Call back on a saved number; scammers can't receive on the real person's line."}
+    ],
+    "key_takeaway": "Hearing a familiar voice isn't proof — verify through a second channel."
+  },
+  {
+    "id": "all-5-ai-phishing",
+    "course_id": "all-ai-voice",
+    "title": "AI-written phishing messages",
+    "age_band": "all",
+    "duration_min": 8,
+    "sections": [
+      {"heading": "Perfect grammar", "body": "Scams no longer have obvious typos — GuardianPost still catches pressure and payment tricks."},
+      {"heading": "Personalized lures", "body": "Details scraped from data breaches make emails feel tailored to you."},
+      {"heading": "Rules still win", "body": "Gift cards, wires, urgency, and mystery links remain the tells."}
+    ],
+    "key_takeaway": "Polished writing doesn't mean legitimate — watch what they're asking you to do."
+  },
+  {
+    "id": "all-6-verify",
+    "course_id": "all-ai-voice",
+    "title": "Verify before you trust",
+    "age_band": "all",
+    "duration_min": 8,
+    "sections": [
+      {"heading": "Three channels", "body": "Message, call, and in-person confirmation for anything involving money."},
+      {"heading": "GuardianPost loop", "body": "Check suspicious text, share the verdict with family, mark handled on the dashboard."},
+      {"heading": "Slow is smart", "body": "Scammers hate delay — taking an hour to verify defeats most attacks."}
+    ],
+    "key_takeaway": "Verification beats even the smartest AI scam — make it your default reflex."
+  }
+]

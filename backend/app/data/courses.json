@@ -1,0 +1,134 @@
+[
+  {
+    "id": "kids-scam-basics",
+    "title": "Scam Detectives (Kids)",
+    "icon": "🕵️",
+    "age_band": "kids",
+    "level": "Beginner",
+    "duration_min": 15,
+    "description": "Learn to spot tricks in texts, games, and \"free prize\" messages — made for ages 8–12.",
+    "lesson_ids": ["kids-1-strangers", "kids-2-free-stuff", "kids-3-ask-adult"],
+    "tags": ["texts", "games", "prizes"]
+  },
+  {
+    "id": "teens-online-traps",
+    "title": "Online Traps (Teens)",
+    "icon": "📱",
+    "age_band": "teens",
+    "level": "Intermediate",
+    "duration_min": 25,
+    "description": "Phishing DMs, fake job offers, crypto hype, and romance scams — for ages 13–17.",
+    "lesson_ids": ["teens-1-phishing", "teens-2-jobs", "teens-3-social"],
+    "tags": ["social media", "jobs", "crypto"]
+  },
+  {
+    "id": "adults-bills-fraud",
+    "title": "Bills & Real-World Fraud",
+    "icon": "📄",
+    "age_band": "adults",
+    "level": "Intermediate",
+    "duration_min": 30,
+    "description": "Utility shutoffs, medical bills, IRS impersonators, and subscription traps.",
+    "lesson_ids": ["adults-1-bills", "adults-2-irs", "adults-3-subscriptions"],
+    "tags": ["bills", "taxes", "subscriptions"]
+  },
+  {
+    "id": "seniors-mail-phone",
+    "title": "Mail, Phone & Door Scams",
+    "icon": "📬",
+    "age_band": "seniors",
+    "level": "Beginner",
+    "duration_min": 20,
+    "description": "Grandparent scams, prize letters, Medicare fraud, and pushy callers.",
+    "lesson_ids": ["seniors-1-grandparent", "seniors-2-medicare", "seniors-3-prizes"],
+    "tags": ["phone", "mail", "medicare"]
+  },
+  {
+    "id": "family-together",
+    "title": "Family Safety Night",
+    "icon": "👨‍👩‍👧‍👦",
+    "age_band": "family",
+    "level": "All levels",
+    "duration_min": 40,
+    "description": "Parents and kids learn together — shared language for spotting scams at home.",
+    "lesson_ids": ["family-1-rules", "family-2-drills", "family-3-plan"],
+    "tags": ["parents", "kids", "household"]
+  },
+  {
+    "id": "all-identity",
+    "title": "Protect Your Identity",
+    "icon": "🪪",
+    "age_band": "all",
+    "level": "Intermediate",
+    "duration_min": 20,
+    "description": "Passwords, phishing links, and what never to share — for every age.",
+    "lesson_ids": ["all-1-passwords", "all-2-links", "all-3-report"],
+    "tags": ["identity", "passwords", "reporting"]
+  },
+  {
+    "id": "kids-gaming-tricks",
+    "title": "Gaming & App Tricks",
+    "icon": "🎮",
+    "age_band": "kids",
+    "level": "Beginner",
+    "duration_min": 18,
+    "description": "Fake free currency, account stealers, and pushy in-game offers — stay safe while you play.",
+    "lesson_ids": ["kids-4-account-theft", "kids-5-in-app-tricks", "kids-6-streamers"],
+    "tags": ["gaming", "robux", "accounts"]
+  },
+  {
+    "id": "teens-crypto-money",
+    "title": "Crypto & Easy Money",
+    "icon": "💸",
+    "age_band": "teens",
+    "level": "Intermediate",
+    "duration_min": 22,
+    "description": "Pump-and-dump DMs, fake investing coaches, and cash-app flip scams targeting teens.",
+    "lesson_ids": ["teens-4-crypto", "teens-5-flips", "teens-6-influencers"],
+    "tags": ["crypto", "investing", "cash app"]
+  },
+  {
+    "id": "adults-shopping-delivery",
+    "title": "Shopping & Delivery Scams",
+    "icon": "📦",
+    "age_band": "adults",
+    "level": "Beginner",
+    "duration_min": 25,
+    "description": "Fake tracking texts, marketplace fraud, and too-good Amazon deals.",
+    "lesson_ids": ["adults-4-delivery", "adults-5-marketplace", "adults-6-refund"],
+    "tags": ["delivery", "marketplace", "shopping"]
+  },
+  {
+    "id": "seniors-home-trust",
+    "title": "Home, Repair & Trust Scams",
+    "icon": "🏠",
+    "age_band": "seniors",
+    "level": "Intermediate",
+    "duration_min": 22,
+    "description": "Door-to-door contractors, fake charities, and romance scams that build trust over weeks.",
+    "lesson_ids": ["seniors-4-contractors", "seniors-5-charity", "seniors-6-romance"],
+    "tags": ["home repair", "charity", "romance"]
+  },
+  {
+    "id": "family-travel-online",
+    "title": "Travel & Shared Devices",
+    "icon": "✈️",
+    "age_band": "family",
+    "level": "All levels",
+    "duration_min": 35,
+    "description": "Vacation rental fraud, airport Wi‑Fi risks, and rules for shared tablets and phones.",
+    "lesson_ids": ["family-4-travel", "family-5-wifi", "family-6-devices"],
+    "tags": ["travel", "wifi", "devices"]
+  },
+  {
+    "id": "all-ai-voice",
+    "title": "AI Scams & Voice Clones",
+    "icon": "🤖",
+    "age_band": "all",
+    "level": "Advanced",
+    "duration_min": 25,
+    "description": "Deepfake calls, cloned voices, and AI-written phishing — new tricks, same defenses.",
+    "lesson_ids": ["all-4-voice-clone", "all-5-ai-phishing", "all-6-verify"],
+    "tags": ["AI", "deepfake", "verification"]
+  }
+]

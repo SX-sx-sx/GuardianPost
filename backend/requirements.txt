@@ -1,0 +1,19 @@
+# Web framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart==0.0.6
+
+# Data / models (pydantic v2)
+pydantic==2.5.3
+pydantic-settings==2.1.0
+SQLModel==0.0.14
+
+# HTTP client (optional LLM calls)
+httpx==0.25.2
+
+# Image handling + optional OCR
+Pillow==10.0.1
+pytesseract==0.3.10
+
+# Dev / tests
+pytest==7.4.4

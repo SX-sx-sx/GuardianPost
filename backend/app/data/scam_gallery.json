@@ -1,0 +1,66 @@
+[
+  {
+    "id": "irs",
+    "title": "IRS impersonation",
+    "icon": "🏛️",
+    "example": "FINAL NOTICE: Federal tax warrant issued. Pay $3,200 via Apple Gift Card within 2 hours or face arrest.",
+    "red_flags": ["Gift card payment", "Arrest threats", "No case number on IRS.gov"],
+    "tier": "scam"
+  },
+  {
+    "id": "grandparent",
+    "title": "Grandparent emergency",
+    "icon": "👴",
+    "example": "Hi Grandma it's me — I'm in trouble and need $2,000 wired now. Please don't tell Mom.",
+    "red_flags": ["Secrecy request", "Wire transfer", "Won't verify identity"],
+    "tier": "scam"
+  },
+  {
+    "id": "lottery",
+    "title": "Prize / lottery winner",
+    "icon": "🎰",
+    "example": "Congratulations! You won $1.5M. Pay a $299 processing fee to release funds.",
+    "red_flags": ["Fee to claim prize", "You didn't enter", "Overseas sender"],
+    "tier": "scam"
+  },
+  {
+    "id": "utility",
+    "title": "Utility shutoff threat",
+    "icon": "⚡",
+    "example": "PG&E FINAL SHUT OFF: Pay $487 today via Zelle to account below or service ends at 5 PM.",
+    "red_flags": ["Same-day shutoff", "Zelle to individual", "Bit.ly payment link"],
+    "tier": "scam"
+  },
+  {
+    "id": "phishing",
+    "title": "Account verification phishing",
+    "icon": "📧",
+    "example": "Your Chase account will be locked. Verify now: http://chase-secure-verify.net/login",
+    "red_flags": ["Misspelled domain", "Generic Dear Customer", "Link not chase.com"],
+    "tier": "scam"
+  },
+  {
+    "id": "charity",
+    "title": "Fake charity appeal",
+    "icon": "💝",
+    "example": "Help disaster victims today — donate via Cash App $DisasterRelief2026 only.",
+    "red_flags": ["Cash App only", "No registered charity name", "Emotional pressure"],
+    "tier": "caution"
+  },
+  {
+    "id": "medicare",
+    "title": "Medicare equipment offer",
+    "icon": "🏥",
+    "example": "Free back brace approved by Medicare — confirm your Medicare ID and address.",
+    "red_flags": ["Unsolicited offer", "Asks for Medicare number", "Bill you didn't order"],
+    "tier": "caution"
+  },
+  {
+    "id": "real-bill",
+    "title": "Legitimate utility bill (for contrast)",
+    "icon": "✅",
+    "example": "Pacific Gas & Electric — Amount due $142.50 by March 15. Pay at pge.com or mail check.",
+    "red_flags": [],
+    "tier": "safe"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "irs-impersonator",
+    "title": "Fake IRS refund or arrest threat",
+    "region": "Nationwide",
+    "severity": "critical",
+    "summary": "Callers claim you owe back taxes and must pay immediately by gift card or wire.",
+    "signs": ["Demands gift cards", "Threatens arrest within hours", "Refuses mailed notices"]
+  },
+  {
+    "id": "utility-shutoff",
+    "title": "Utility shutoff scam",
+    "region": "Nationwide",
+    "severity": "critical",
+    "summary": "Texts or calls say power will be cut today unless you pay via Zelle or crypto.",
+    "signs": ["Same-day deadline", "Untraceable payment", "Generic greeting"]
+  },
+  {
+    "id": "medicare-card",
+    "title": "Medicare / Social Security card replacement",
+    "region": "Nationwide",
+    "severity": "warning",
+    "summary": "Callers offer a new card but need your Medicare number and bank details.",
+    "signs": ["Unsolicited call", "Asks for full SSN", "Pressure to decide now"]
+  },
+  {
+    "id": "grandparent-bail",
+    "title": "Grandparent bail scam",
+    "region": "Nationwide",
+    "severity": "critical",
+    "summary": "Someone posing as a grandchild needs bail money wired immediately.",
+    "signs": ["Begs secrecy", "Wire or cash only", "Won't put lawyer on phone"]
+  },
+  {
+    "id": "package-fee",
+    "title": "Fake package delivery fee",
+    "region": "Nationwide",
+    "severity": "warning",
+    "summary": "SMS with a link to pay a small customs or delivery fee — steals card info.",
+    "signs": ["Shortened link", "Tiny fee to unlock parcel", "Not from known carrier domain"]
+  },
+  {
+    "id": "bank-verify",
+    "title": "Bank account verification phishing",
+    "region": "Nationwide",
+    "severity": "critical",
+    "summary": "Email or text asks you to verify login after suspicious activity.",
+    "signs": ["Generic greeting", "Link to non-bank site", "Urgent 24-hour lock threat"]
+  }
+]

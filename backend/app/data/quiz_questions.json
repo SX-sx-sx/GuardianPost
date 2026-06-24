@@ -1,0 +1,72 @@
+[
+  {
+    "id": "q1",
+    "question": "A caller says your grandson is in jail and needs bail wired now. What do you do?",
+    "options": ["Wire the money immediately", "Hang up and call your grandson directly", "Buy gift cards and read codes"],
+    "correct": 1,
+    "explanation": "Real emergencies can wait while you verify. Call your family member on a number you know."
+  },
+  {
+    "id": "q2",
+    "question": "The IRS demands payment by Apple Gift Card. Is this legitimate?",
+    "options": ["Yes, IRS accepts gift cards", "No — the IRS never demands gift cards", "Only for small amounts"],
+    "correct": 1,
+    "explanation": "No government agency accepts gift cards, wire to individuals, or crypto as payment."
+  },
+  {
+    "id": "q3",
+    "question": "A text says your package needs a $1.99 fee via a shortened link. Best action?",
+    "options": ["Click and pay quickly", "Ignore and check carrier site directly", "Forward to all friends"],
+    "correct": 1,
+    "explanation": "Go to the official carrier website or app — never pay through random SMS links."
+  },
+  {
+    "id": "q4",
+    "question": "An email says 'Dear Customer, verify your bank account in 24 hours.' Red flag?",
+    "options": ["Generic greeting", "24-hour deadline", "Both are red flags", "Neither — banks do this"],
+    "correct": 2,
+    "explanation": "Banks use your name and never threaten immediate lockout via email links."
+  },
+  {
+    "id": "q5",
+    "question": "You won a lottery you never entered. They need a processing fee. Scam?",
+    "options": ["Yes — never pay to claim a prize", "No — fees are normal", "Only if over $500"],
+    "correct": 0,
+    "explanation": "Legitimate prizes don't require upfront fees. If you didn't enter, you didn't win."
+  },
+  {
+    "id": "q6",
+    "question": "Utility company threatens shutoff TODAY unless you Zelle a person. Safe?",
+    "options": ["Yes if amount is small", "No — utilities don't demand Zelle to individuals", "Yes if they know your address"],
+    "correct": 1,
+    "explanation": "Real utilities offer official payment channels and mailed notices before shutoff."
+  },
+  {
+    "id": "q7",
+    "question": "Someone asks for your Medicare number to ship a 'free' brace. You should:",
+    "options": ["Give it — it's free", "Decline and call 1-800-MEDICARE to verify", "Give last 4 digits only"],
+    "correct": 1,
+    "explanation": "Medicare fraud often starts with unsolicited offers. Verify with Medicare directly."
+  },
+  {
+    "id": "q8",
+    "question": "Best first step when ANY message feels wrong?",
+    "options": ["Pay to make it go away", "Stop, breathe, and ask a trusted family member", "Click every link to investigate"],
+    "correct": 1,
+    "explanation": "Scammers rely on urgency. Pause and get a second opinion before acting."
+  },
+  {
+    "id": "q9",
+    "question": "A QR code on a parking ticket says 'scan to pay fine.' Safe?",
+    "options": ["Always safe on official tickets", "Verify on the city website first — QR scams exist", "Scan if the amount is under $50"],
+    "correct": 1,
+    "explanation": "Criminals stick fake QR codes on real-looking notices. Pay only via official sites."
+  },
+  {
+    "id": "q10",
+    "question": "Charity asks for Cash App donation after a disaster. Trust it?",
+    "options": ["Yes — disasters need fast help", "Verify charity at give.org or IRS charity search first", "Yes if they sound sincere"],
+    "correct": 1,
+    "explanation": "Verify registered charities before donating. Scammers exploit disasters within hours."
+  }
+]

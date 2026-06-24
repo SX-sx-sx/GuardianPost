@@ -1,0 +1,113 @@
+[
+  {
+    "id": "game-kids-prize",
+    "title": "Free Robux or Fake?",
+    "type": "scenario_quiz",
+    "age_band": "kids",
+    "icon": "🎮",
+    "scenario": "Hey! I'm from Roblox Support. You won 10,000 Robux! Send your password and a $10 gift card code to claim in the next 10 minutes.",
+    "options": ["Real — claim my prize!", "Scam — block and tell an adult", "Maybe — send password only"],
+    "correct": 1,
+    "explanation": "Real Roblox never asks for passwords or gift cards in DMs. This is a classic scam.",
+    "source": "static"
+  },
+  {
+    "id": "game-kids-flags",
+    "title": "Red Flag Hunt: Text Message",
+    "type": "red_flag_hunt",
+    "age_band": "kids",
+    "icon": "🚩",
+    "prompt": "Tap every RED FLAG in this message:",
+    "content": "URGENT!!! Your mom is hurt at school. Wire $200 NOW to this number or we can't help her. Don't tell anyone — police said so.",
+    "flags": ["URGENT", "Wire $200", "Don't tell anyone", "police said so"],
+    "explanation": "Real emergencies don't demand secret wire transfers. Always verify with a known adult phone number.",
+    "source": "static"
+  },
+  {
+    "id": "game-teens-job",
+    "title": "Job Offer Check",
+    "type": "scenario_quiz",
+    "age_band": "teens",
+    "icon": "💼",
+    "scenario": "Congratulations! You're hired as a remote assistant. We'll mail a $3,000 check. Deposit it, buy equipment from our vendor, and wire back the extra $2,400.",
+    "options": ["Accept — easy money", "Scam — checks don't work that way", "Deposit but don't wire"],
+    "correct": 1,
+    "explanation": "Fake check scams: the check bounces after you've sent real money. Legit jobs never ask you to wire back overpayment.",
+    "source": "static"
+  },
+  {
+    "id": "game-teens-dm",
+    "title": "DM Phishing Spotter",
+    "type": "red_flag_hunt",
+    "age_band": "teens",
+    "icon": "📸",
+    "prompt": "Which phrases are red flags in this Instagram DM?",
+    "content": "Your account violates copyright. Verify within 2 hours: instagrarn-security.com/login or permanent ban!!!",
+    "flags": ["Verify within 2 hours", "instagrarn-security.com", "permanent ban"],
+    "explanation": "Misspelled domains and countdown threats are phishing hallmarks. Use the official app settings instead.",
+    "source": "static"
+  },
+  {
+    "id": "game-adults-utility",
+    "title": "Shutoff Notice?",
+    "type": "scenario_quiz",
+    "age_band": "adults",
+    "icon": "⚡",
+    "scenario": "FINAL NOTICE: Power shutoff in 45 minutes. Pay $189 immediately via Bitcoin to avoid disconnection. Click: bit.ly/pay-power-now",
+    "options": ["Pay now — I need power", "Scam — call utility on my real bill", "Pay half to buy time"],
+    "correct": 1,
+    "explanation": "Utilities don't demand Bitcoin in under an hour. Call the number on your last legitimate bill.",
+    "source": "static"
+  },
+  {
+    "id": "game-adults-refund",
+    "title": "Refund Call Trap",
+    "type": "scenario_quiz",
+    "age_band": "adults",
+    "icon": "💻",
+    "scenario": "Hi, this is Microsoft Refund Dept. We accidentally charged you $499. Let us remote into your PC to process the refund faster.",
+    "options": ["Allow remote access", "Scam — hang up", "Give them my bank login"],
+    "correct": 1,
+    "explanation": "No company needs remote access to refund you. This is how they steal files and install malware.",
+    "source": "static"
+  },
+  {
+    "id": "game-seniors-grandparent",
+    "title": "Emergency Call",
+    "type": "scenario_quiz",
+    "age_band": "seniors",
+    "icon": "📞",
+    "scenario": "Grandma, it's me! I'm in trouble — car accident, please wire $5,000 bail. Don't call my parents, they'll be mad.",
+    "options": ["Wire immediately", "Hang up and call my grandchild's real number", "Ask what my pet's name is and wire anyway"],
+    "correct": 1,
+    "explanation": "Scammers impersonate relatives under pressure. Always verify through a number you already trust.",
+    "source": "static"
+  },
+  {
+    "id": "game-family-match",
+    "title": "Scam Type Match",
+    "type": "match_pairs",
+    "age_band": "family",
+    "icon": "🧩",
+    "pairs": [
+      {"left": "Gift card payment", "right": "Never legitimate for bills or bail"},
+      {"left": "Too urgent to think", "right": "Pressure tactic"},
+      {"left": "Secret from family", "right": "Isolation tactic"},
+      {"left": "Verify via official app", "right": "Safe habit"}
+    ],
+    "explanation": "Matching patterns helps every age spot new scams that look different on the surface.",
+    "source": "static"
+  },
+  {
+    "id": "game-all-password",
+    "title": "Password Safety",
+    "type": "scenario_quiz",
+    "age_band": "all",
+    "icon": "🔐",
+    "scenario": "Security alert: Your password expired. Click here to reset within 30 minutes or lose access: secure-login-update.net/reset",
+    "options": ["Click and reset", "Scam — go to the site directly myself", "Reply with my current password"],
+    "correct": 1,
+    "explanation": "Never reset passwords through email links. Open the browser and type the real URL yourself.",
+    "source": "static"
+  }
+]
