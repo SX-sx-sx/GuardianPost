@@ -13,9 +13,27 @@ import {
   isOwner,
   me,
   myAnalysis,
+  refreshHouseholdAnalysis,
+  refreshMyAnalysis,
   User,
   UserAnalysis,
 } from "@/lib/api";
+
+function relativeTime(iso?: string | null): string {
+  if (!iso) return "";
+  // Backend timestamps are UTC but SQLite returns them without a timezone
+  // suffix; append 'Z' so the browser doesn't misread them as local time.
+  const norm = /[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? iso : `${iso}Z`;
+  const then = new Date(norm).getTime();
+  if (Number.isNaN(then)) return "";
+  const secs = Math.max(0, Math.round((Date.now() - then) / 1000));
+  if (secs < 60) return "just now";
+  const mins = Math.round(secs / 60);
+  if (mins < 60) return `${mins} min ago`;
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return `${hrs} hr${hrs > 1 ? "s" : ""} ago`;
+  return `${Math.round(hrs / 24)} day${hrs >= 48 ? "s" : ""} ago`;
+}
 
 const RISK_COLORS: Record<string, string> = {
   low: "var(--sage)",
@@ -45,6 +63,7 @@ export default function AnalysisPage() {
   const [tab, setTab] = useState<"household" | number>("household");
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     me().then(async (u) => {
@@ -69,7 +88,25 @@ export default function AnalysisPage() {
     });
   }, [router]);
 
+  async function onRefresh() {
+    if (!user || refreshing) return;
+    setRefreshing(true);
+    setLoadError("");
+    try {
+      if (isOwner(user)) {
+        setHousehold(await refreshHouseholdAnalysis());
+      } else {
+        setSolo(await refreshMyAnalysis());
+      }
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : "Could not refresh. Please try again.");
+    } finally {
+      setRefreshing(false);
+    }
+  }
+
   const owner = user && isOwner(user);
+  const cacheMeta = (owner ? household?._cache : solo?._cache) ?? undefined;
   const activeProfile =
     owner && household && tab !== "household"
       ? household.profiles.find((p) => p.user_id === tab)
@@ -86,10 +123,36 @@ export default function AnalysisPage() {
       shellClass="analysis-shell"
       header={
       <header style={{ marginBottom: "1.25rem" }}>
-        <div className="eyebrow">{owner ? "Family risk analysis" : "My risk profile"}</div>
-        <h1 className="font-display" style={{ margin: "0.35rem 0", fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
-          {owner ? "Where your family stands" : "Your personal safety profile"}
-        </h1>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap" }}>
+          <div>
+            <div className="eyebrow">{owner ? "Family risk analysis" : "My risk profile"}</div>
+            <h1 className="font-display" style={{ margin: "0.35rem 0", fontSize: "clamp(1.85rem, 3vw, 2.5rem)" }}>
+              {owner ? "Where your family stands" : "Your personal safety profile"}
+            </h1>
+          </div>
+          {!loading && (
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "0.3rem" }}>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onRefresh}
+                disabled={refreshing}
+                style={{ fontSize: "0.85rem", whiteSpace: "nowrap" }}
+              >
+                {refreshing ? (
+                  <><span className="btn-spinner" aria-hidden />Refreshing…</>
+                ) : (
+                  "↻ Refresh analysis"
+                )}
+              </button>
+              {cacheMeta?.generated_at && (
+                <span style={{ fontSize: "0.74rem", color: "var(--muted)" }}>
+                  Updated {relativeTime(cacheMeta.generated_at)}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
         <p style={{ margin: "0.5rem 0 0", color: "var(--muted)", maxWidth: 720, lineHeight: 1.55 }}>
           {owner
             ? "A comprehensive health check of your household's digital footprint — calm, authoritative, and non-alarmist."
@@ -224,7 +287,7 @@ export default function AnalysisPage() {
                   </div>
                   <div style={{ display: "grid", gap: "0.75rem" }}>
                     {household.household_inference.recommendations.map((r, i) => (
-                      <div key={r} className="countermeasure-card">
+                      <div key={i} className="countermeasure-card">
                         <span className="countermeasure-card__num">{i + 1}</span>
                         <div>
                           <strong style={{ display: "block", marginBottom: "0.25rem" }}>{r}</strong>
@@ -251,8 +314,8 @@ export default function AnalysisPage() {
           {!loading && solo && (solo.metrics?.checks_total ?? 0) === 0 && (
             <div className="empty-state card" style={{ marginTop: "1rem" }}>
               <h2 className="empty-state__title">No scan history yet</h2>
-              <p className="empty-state__text">Your safety profile builds up as you check messages and documents. Start with your first scan.</p>
-              <a href="/check" className="btn btn-primary">Check a message now</a>
+              <p className="empty-state__text">Your safety profile builds up as you scan messages and documents. Start with your first scan.</p>
+              <a href="/check" className="btn btn-primary">Scan a message now</a>
             </div>
           )}
         </>

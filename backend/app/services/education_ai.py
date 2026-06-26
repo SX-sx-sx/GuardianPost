@@ -242,11 +242,35 @@ def generate_lesson(topic: str, age_band: str) -> Dict[str, Any]:
     if raw:
         data = _parse_json_content(raw)
         if isinstance(data, dict) and data.get("sections"):
+            fallback = _template_lesson(topic, age_band)
+            # Models often omit fields or shape sections loosely; backfill so the
+            # response always satisfies LessonOut instead of 500-ing the request.
             data["id"] = f"gen-{uuid.uuid4().hex[:10]}"
             data["age_band"] = age_band
             data["source"] = "ai"
+            data.setdefault("title", fallback["title"])
+            data.setdefault("key_takeaway", fallback["key_takeaway"])
+            if not isinstance(data.get("duration_min"), int):
+                data["duration_min"] = fallback.get("duration_min", 5)
+            data["sections"] = _normalize_sections(data.get("sections")) or fallback["sections"]
             return data
     return _template_lesson(topic, age_band)
+
+
+def _normalize_sections(raw: Any) -> List[Dict[str, str]]:
+    """Coerce loosely-shaped model output into [{heading, body}] items."""
+    out: List[Dict[str, str]] = []
+    if not isinstance(raw, list):
+        return out
+    for s in raw:
+        if isinstance(s, dict):
+            heading = str(s.get("heading") or s.get("title") or "").strip()
+            body = str(s.get("body") or s.get("text") or s.get("content") or "").strip()
+            if body:
+                out.append({"heading": heading or "Tip", "body": body})
+        elif isinstance(s, str) and s.strip():
+            out.append({"heading": "Tip", "body": s.strip()})
+    return out
 
 
 def generate_game(age_band: str, game_type: str = "scenario_quiz") -> Dict[str, Any]:

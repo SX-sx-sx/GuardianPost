@@ -59,6 +59,8 @@ class GameCompleteRequest(BaseModel):
     game_id: str
     title: str = ""
     game_type: str = ""
+    score: Optional[int] = None
+    accuracy: Optional[int] = None  # percent 0-100
 
 
 class SendSimulationRequest(BaseModel):
@@ -216,6 +218,7 @@ class CalendarFeedItemOut(BaseModel):
     created_by_name: str
     document_id: Optional[int] = None
     entry_id: Optional[int] = None
+    message: Optional[str] = None
 
 
 class CreateCalendarEntryRequest(BaseModel):
@@ -267,7 +270,13 @@ class InboxItemOut(BaseModel):
     href: str
     tier: Optional[str] = None
     unread: bool = False
+    archived: bool = False
     created_at: datetime
+
+
+class InboxActionRequest(BaseModel):
+    item_id: str
+    archived: bool = True
 
 
 class ShareSummaryOut(BaseModel):
@@ -305,6 +314,7 @@ class QuizResultOut(BaseModel):
 class LessonSectionOut(BaseModel):
     heading: str
     body: str
+    example: Optional[str] = None  # a concrete real-world illustration
 
 
 class CourseOut(BaseModel):
@@ -325,9 +335,23 @@ class LessonOut(BaseModel):
     title: str
     age_band: str
     duration_min: int
+    intro: Optional[str] = None
+    objectives: List[str] = []
     sections: List[LessonSectionOut]
     key_takeaway: str
+    recap: List[str] = []
     source: str = "static"
+
+
+class TriageMessageOut(BaseModel):
+    id: str
+    channel: str = "sms"
+    sender: str = ""
+    text: str
+    label: str  # "scam" | "safe"
+    difficulty: int = 1
+    red_flags: List[str] = []
+    why: str = ""
 
 
 class GameOut(BaseModel):
@@ -343,6 +367,7 @@ class GameOut(BaseModel):
     content: Optional[str] = None
     flags: Optional[List[str]] = None
     pairs: Optional[List[Dict[str, str]]] = None
+    messages: Optional[List[TriageMessageOut]] = None
     explanation: str = ""
     source: str = "static"
 
@@ -394,6 +419,11 @@ class InferenceOut(BaseModel):
     outlook: str = ""
 
 
+class CacheMetaOut(BaseModel):
+    generated_at: Optional[str] = None
+    fresh: bool = True
+
+
 class AnalysisOut(BaseModel):
     user_id: int
     name: str
@@ -405,6 +435,9 @@ class AnalysisOut(BaseModel):
     issues_faced: List[Dict[str, Any]]
     recent_checks: List[Dict[str, Any]]
     inference: InferenceOut
+    cache: Optional[CacheMetaOut] = Field(default=None, alias="_cache")
+
+    model_config = {"populate_by_name": True}
 
 
 class HouseholdAnalysisOut(BaseModel):
@@ -412,6 +445,9 @@ class HouseholdAnalysisOut(BaseModel):
     household_name: str
     profiles: List[AnalysisOut]
     household_inference: Dict[str, Any]
+    cache: Optional[CacheMetaOut] = Field(default=None, alias="_cache")
+
+    model_config = {"populate_by_name": True}
 
 
 class AskQuestionRequest(BaseModel):

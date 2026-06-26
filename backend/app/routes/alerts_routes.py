@@ -10,8 +10,8 @@ from app import auth
 from app.auth import check_rate_limit
 from app.db import get_session
 from app.models import Alert, Document, NotificationLog, ScamAssessment, User
-from app.schemas import InboxItemOut, NotificationOut, ShareSummaryOut
-from app.services.inbox import build_inbox, mark_alerts_seen
+from app.schemas import InboxActionRequest, InboxItemOut, NotificationOut, ShareSummaryOut
+from app.services.inbox import build_inbox, clear_inbox, mark_alerts_seen, set_item_state
 
 router = APIRouter(prefix="/alerts", tags=["alerts"])
 
@@ -78,10 +78,11 @@ def send_reminder(
 
 @router.get("/inbox", response_model=List[InboxItemOut])
 def inbox(
+    view: str = "active",
     user: User = Depends(auth.get_current_user),
     session: Session = Depends(get_session),
 ) -> List[InboxItemOut]:
-    rows = build_inbox(session, user)
+    rows = build_inbox(session, user, view=view)
     return [InboxItemOut(**row) for row in rows]
 
 
@@ -93,6 +94,27 @@ def inbox_mark_seen(
 ) -> dict:
     count = mark_alerts_seen(session, user)
     return {"ok": True, "marked": count}
+
+
+@router.post("/inbox/archive")
+def inbox_archive(
+    body: InboxActionRequest,
+    user: User = Depends(auth.get_current_user),
+    session: Session = Depends(get_session),
+    _: None = Depends(auth.csrf_protect),
+) -> dict:
+    set_item_state(session, user, body.item_id, archived=body.archived)
+    return {"ok": True}
+
+
+@router.post("/inbox/clear")
+def inbox_clear(
+    user: User = Depends(auth.get_current_user),
+    session: Session = Depends(get_session),
+    _: None = Depends(auth.csrf_protect),
+) -> dict:
+    count = clear_inbox(session, user)
+    return {"ok": True, "cleared": count}
 
 
 @router.get("/notifications", response_model=List[NotificationOut])

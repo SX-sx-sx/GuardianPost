@@ -1,0 +1,233 @@
+[
+  {
+    "id": "tri-kids-robux",
+    "age_band": "kids",
+    "channel": "dm",
+    "sender": "RobloxPrizeBot",
+    "text": "You won 10,000 FREE Robux! Send your password and a $10 gift card code in 10 min to claim!!!",
+    "label": "scam",
+    "difficulty": 1,
+    "red_flags": ["Asks for your password", "Wants a gift card code", "Free prize + countdown timer"],
+    "why": "Real games never ask for your password or gift cards in a DM. Free-prize + urgency is a classic trick."
+  },
+  {
+    "id": "tri-kids-friend",
+    "age_band": "kids",
+    "channel": "dm",
+    "sender": "Mum",
+    "text": "Hi sweetie, dinner is ready in 10 minutes. Wash your hands and come down!",
+    "label": "safe",
+    "difficulty": 1,
+    "red_flags": [],
+    "why": "A normal message from someone you know, asking nothing unusual. No money, codes, or secrets."
+  },
+  {
+    "id": "tri-kids-stranger",
+    "age_band": "kids",
+    "channel": "dm",
+    "sender": "xX_GamerPal_Xx",
+    "text": "ur my best friend now! don't tell ur parents we talk. send a pic and i'll send you V-Bucks",
+    "label": "scam",
+    "difficulty": 2,
+    "red_flags": ["Wants it kept secret from parents", "Asks for a photo", "Offers V-Bucks as a bribe"],
+    "why": "Anyone who tells you to hide a chat from your parents is not safe. Tell a trusted adult."
+  },
+  {
+    "id": "tri-kids-app",
+    "age_band": "kids",
+    "channel": "email",
+    "sender": "noreply@school.edu",
+    "text": "Library reminder: 'Charlotte's Web' is due back Friday. No fines if returned on time.",
+    "label": "safe",
+    "difficulty": 1,
+    "red_flags": [],
+    "why": "A routine reminder from your school. It doesn't ask for money, codes, or personal details."
+  },
+  {
+    "id": "tri-teens-job",
+    "age_band": "teens",
+    "channel": "sms",
+    "sender": "+1 (332) 555-0102",
+    "text": "HIRING NOW: $400/day reposting ads from home. Pay a $25 starter fee to activate your account.",
+    "label": "scam",
+    "difficulty": 2,
+    "red_flags": ["Pay-to-start fee", "Too-good pay for little work", "Unknown number"],
+    "why": "Real jobs pay you — they never ask you to pay a fee first. Upfront-fee 'jobs' are scams."
+  },
+  {
+    "id": "tri-teens-2fa",
+    "age_band": "teens",
+    "channel": "sms",
+    "sender": "Instagram",
+    "text": "Your Instagram login code is 482913. Don't share it with anyone.",
+    "label": "safe",
+    "difficulty": 2,
+    "red_flags": [],
+    "why": "This is a code you requested by logging in yourself. It's only a scam if someone else asks you to read it to them."
+  },
+  {
+    "id": "tri-teens-impersonate",
+    "age_band": "teens",
+    "channel": "email",
+    "sender": "security@instagram-help.co",
+    "text": "Your account will be DELETED for copyright. Verify now: http://ig-appeal.co/verify",
+    "label": "scam",
+    "difficulty": 3,
+    "red_flags": ["Look-alike domain (instagram-help.co)", "Threat to delete your account", "Link to an unofficial site"],
+    "why": "The sender domain isn't instagram.com. Threats + a verify link are how accounts get stolen."
+  },
+  {
+    "id": "tri-teens-delivery",
+    "age_band": "teens",
+    "channel": "email",
+    "sender": "orders@depop.com",
+    "text": "Your order #DP-22841 shipped. Track it in the Depop app under Purchases.",
+    "label": "safe",
+    "difficulty": 2,
+    "red_flags": [],
+    "why": "Tells you to check inside the official app rather than clicking a link. Nothing urgent is demanded."
+  },
+  {
+    "id": "tri-adults-utility",
+    "age_band": "adults",
+    "channel": "call",
+    "sender": "'PG&E Disconnection'",
+    "text": "Your power will be shut off in 30 minutes for non-payment. Pay $200 in Apple gift cards now to stop it.",
+    "label": "scam",
+    "difficulty": 1,
+    "red_flags": ["Gift-card payment", "30-minute deadline", "Threat to cut service"],
+    "why": "No real utility takes gift cards or threatens shutoff in 30 minutes. Hang up and call the number on your bill."
+  },
+  {
+    "id": "tri-adults-bank-real",
+    "age_band": "adults",
+    "channel": "email",
+    "sender": "alerts@chase.com",
+    "text": "A $64.20 purchase posted to your card ending 4417. Didn't make it? Open the Chase app to dispute.",
+    "label": "safe",
+    "difficulty": 2,
+    "red_flags": [],
+    "why": "Directs you into the official app and gives no link to click. Normal transaction alerts look like this."
+  },
+  {
+    "id": "tri-adults-refund",
+    "age_band": "adults",
+    "channel": "call",
+    "sender": "'Amazon Refund Dept'",
+    "text": "We over-charged you $99. To refund, install AnyDesk so we can connect to your bank and send it back.",
+    "label": "scam",
+    "difficulty": 3,
+    "red_flags": ["Wants remote-access software", "Unexpected refund", "Access to your bank"],
+    "why": "No company needs remote control of your device to refund money. That's how they drain accounts."
+  },
+  {
+    "id": "tri-adults-toll",
+    "age_band": "adults",
+    "channel": "sms",
+    "sender": "+63 920 111 2233",
+    "text": "FasTrak: you have an unpaid toll of $6.99. Settle now to avoid a $80 fine: fastrak-pay.icu/now",
+    "label": "scam",
+    "difficulty": 3,
+    "red_flags": ["Foreign number", "Odd domain (.icu)", "Small toll, big threatened fine"],
+    "why": "Toll 'smishing' uses tiny amounts and look-alike links. Check tolls only on the official agency website."
+  },
+  {
+    "id": "tri-adults-appt",
+    "age_band": "adults",
+    "channel": "sms",
+    "sender": "Sunrise Dental",
+    "text": "Reminder: cleaning with Dr. Lee on Tue 10:30am. Reply C to confirm or call 555-0190 to reschedule.",
+    "label": "safe",
+    "difficulty": 1,
+    "red_flags": [],
+    "why": "A specific, expected appointment reminder with a normal phone number. No payment or links."
+  },
+  {
+    "id": "tri-seniors-grandchild",
+    "age_band": "seniors",
+    "channel": "call",
+    "sender": "Unknown caller",
+    "text": "Grandma it's me — I'm in jail and scared. Don't tell Mom. Wire $2,000 for bail through Western Union now.",
+    "label": "scam",
+    "difficulty": 1,
+    "red_flags": ["'Don't tell anyone'", "Wire transfer for bail", "Plays on fear and urgency"],
+    "why": "The 'grandparent scam.' Hang up and call your grandchild directly on their real number to check."
+  },
+  {
+    "id": "tri-seniors-medicare",
+    "age_band": "seniors",
+    "channel": "call",
+    "sender": "'Medicare Benefits'",
+    "text": "Your Medicare card is being deactivated. Confirm your Social Security number to keep your coverage.",
+    "label": "scam",
+    "difficulty": 2,
+    "red_flags": ["Asks for your SSN", "Threat to cancel coverage", "Unsolicited call"],
+    "why": "Medicare already has your details and will never call to demand your SSN. Hang up."
+  },
+  {
+    "id": "tri-seniors-pharmacy",
+    "age_band": "seniors",
+    "channel": "sms",
+    "sender": "CVS Pharmacy",
+    "text": "Your prescription is ready for pickup at the Main St store. Reply STOP to opt out of reminders.",
+    "label": "safe",
+    "difficulty": 1,
+    "red_flags": [],
+    "why": "A routine pickup reminder. It asks for nothing and offers a normal opt-out."
+  },
+  {
+    "id": "tri-seniors-bill",
+    "age_band": "seniors",
+    "channel": "mail",
+    "sender": "City Water Dept",
+    "text": "Quarterly water bill: $58.40, due Apr 15. Pay online, by mail, or at City Hall. Questions: 555-0143.",
+    "label": "safe",
+    "difficulty": 2,
+    "red_flags": [],
+    "why": "A normal bill with several official ways to pay and a real phone number. No threats or gift cards."
+  },
+  {
+    "id": "tri-all-lottery",
+    "age_band": "all",
+    "channel": "email",
+    "sender": "intl-lotto-winners@mail.ru",
+    "text": "CONGRATULATIONS! You won $1,500,000 in a draw you never entered. Send a $300 processing fee to release funds.",
+    "label": "scam",
+    "difficulty": 1,
+    "red_flags": ["Won a lottery you never entered", "Upfront 'processing fee'", "Foreign free-mail sender"],
+    "why": "You can't win a draw you didn't enter, and real winnings never require you to pay first."
+  },
+  {
+    "id": "tri-all-package",
+    "age_band": "all",
+    "channel": "sms",
+    "sender": "+44 7400 000123",
+    "text": "USPS: your parcel is held — incorrect address. Update details + pay $1.99 redelivery: usps-redeliver.top",
+    "label": "scam",
+    "difficulty": 2,
+    "red_flags": ["Tiny fee to capture card details", "Look-alike domain (.top)", "Foreign number"],
+    "why": "USPS doesn't charge redelivery by text link. The $1.99 exists only to steal your card number."
+  },
+  {
+    "id": "tri-all-passwordreset",
+    "age_band": "all",
+    "channel": "email",
+    "sender": "no-reply@netflix.com",
+    "text": "We received a request to reset your password. If this wasn't you, you can safely ignore this email.",
+    "label": "safe",
+    "difficulty": 3,
+    "red_flags": [],
+    "why": "A standard reset notice that tells you to ignore it if you didn't ask — it isn't pressuring you to click."
+  },
+  {
+    "id": "tri-all-charity",
+    "age_band": "all",
+    "channel": "call",
+    "sender": "'Disaster Relief Fund'",
+    "text": "Donate now to help flood victims! We only accept gift cards or cryptocurrency. Every minute counts.",
+    "label": "scam",
+    "difficulty": 2,
+    "red_flags": ["Only gift cards / crypto accepted", "High-pressure urgency", "Unverifiable charity"],
+    "why": "Real charities take normal payments and give you time. Gift-card/crypto-only is a scam tell."
+  }
+]

@@ -5,7 +5,15 @@ from typing import Any, Dict, List
 
 from sqlmodel import Session, select
 
-from app.models import Alert, Document, HouseholdEvent, ScamAssessment, Simulation, User
+from app.models import (
+    Alert,
+    Document,
+    HouseholdEvent,
+    InboxItemState,
+    ScamAssessment,
+    Simulation,
+    User,
+)
 from app.services.household import is_owner
 
 _TIER_LABEL = {"safe": "Looks safe", "caution": "Be careful", "scam": "Likely scam"}
@@ -24,7 +32,16 @@ def _actor_name(session: Session, actor_id: int, cache: Dict[int, str]) -> str:
     return cache[actor_id]
 
 
-def build_inbox(session: Session, user: User) -> List[Dict[str, Any]]:
+def _archived_keys(session: Session, user: User) -> set[str]:
+    rows = session.exec(
+        select(InboxItemState).where(
+            InboxItemState.user_id == user.id, InboxItemState.state == "archived"
+        )
+    ).all()
+    return {r.item_key for r in rows}
+
+
+def build_inbox(session: Session, user: User, view: str = "active") -> List[Dict[str, Any]]:
     items: List[Dict[str, Any]] = []
     owner = is_owner(user)
     name_cache: Dict[int, str] = {}
@@ -172,7 +189,42 @@ def build_inbox(session: Session, user: User) -> List[Dict[str, Any]]:
             )
 
     items.sort(key=lambda x: x["created_at"], reverse=True)
-    return items[:30]
+
+    # Apply per-user archive state: hide archived in the default view, show only
+    # archived in the "archived" view, and annotate each item with its state.
+    archived = _archived_keys(session, user)
+    for it in items:
+        it["archived"] = it["id"] in archived
+    if view == "archived":
+        items = [it for it in items if it["archived"]]
+    else:
+        items = [it for it in items if not it["archived"]]
+    return items[:60]
+
+
+def set_item_state(session: Session, user: User, item_key: str, archived: bool) -> None:
+    row = session.exec(
+        select(InboxItemState).where(
+            InboxItemState.user_id == user.id, InboxItemState.item_key == item_key
+        )
+    ).first()
+    if archived:
+        if not row:
+            session.add(InboxItemState(user_id=user.id, item_key=item_key, state="archived"))
+            session.commit()
+    elif row:
+        session.delete(row)
+        session.commit()
+
+
+def clear_inbox(session: Session, user: User) -> int:
+    """Archive every item currently visible in the active inbox."""
+    active = build_inbox(session, user, view="active")
+    count = 0
+    for it in active:
+        set_item_state(session, user, it["id"], archived=True)
+        count += 1
+    return count
 
 
 def mark_alerts_seen(session: Session, user: User) -> int:

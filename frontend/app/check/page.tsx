@@ -108,7 +108,7 @@ function FollowUpBox({ docId }: { docId: number }) {
 
 const AGE_BAND_TIPS: Record<string, string> = {
   kids: "A good rule: if a message asks for passwords, money, or personal info — always check with a grown-up first.",
-  teens: "Tip: scammers often fake urgency (\"Act now!\") or impersonate brands you trust. When in doubt, check it here.",
+  teens: "Tip: scammers often fake urgency (\"Act now!\") or impersonate brands you trust. When in doubt, scan it here.",
   adults: "Tip: real banks and utilities never ask you to confirm account details by text or email. Paste suspicious messages here.",
   seniors: "Tip: if a caller or message asks you to buy gift cards or wire money urgently, that is always a scam. Use this tool to verify first.",
 };
@@ -125,6 +125,7 @@ export default function CheckPage() {
   const [error, setError] = useState("");
   const [result, setResult] = useState<DocumentItem | null>(null);
   const [drill, setDrill] = useState<{ id: number; message: string } | null>(null);
+  const [drillResult, setDrillResult] = useState<{ passed: boolean } | null>(null);
   const [showFirstTip, setShowFirstTip] = useState(false);
   const pendingDrillId = useRef<number | null>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
@@ -226,13 +227,58 @@ export default function CheckPage() {
 
       {drill && stage === "capture" && (
         <div className="card" style={{ padding: "1rem", marginBottom: "1rem", borderLeft: "4px solid var(--amberWarm)" }}>
-          <div className="eyebrow">Practice drill from your household owner</div>
-          <p style={{ margin: "0.35rem 0 0.1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>This is a safe practice message — not a real scam. Treat it as if it arrived in your inbox.</p>
-          <p style={{ margin: "0.5rem 0" }}>{drill.message}</p>
-          <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-            <button type="button" className="btn btn-primary" onClick={() => { pendingDrillId.current = drill.id; setText(drill.message); setDrill(null); }}>Check this message ✓ Good call</button>
-            <button type="button" className="btn btn-secondary" onClick={async () => { await respondSimulation(drill.id, true); setDrill(null); }}>I&apos;d ignore / delete it ✓</button>
+          <div className="eyebrow">🎯 Practice drill from your household owner</div>
+          <p style={{ margin: "0.35rem 0 0.1rem", fontSize: "0.88rem", color: "var(--text-muted)" }}>
+            This is a safe practice message — not a real scam. If this arrived in your inbox, what would you do?
+          </p>
+          <p className="drill-message">{drill.message}</p>
+          <div className="drill-options">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => { pendingDrillId.current = drill.id; setText(drill.message); setDrill(null); }}
+            >
+              🛡️ Scan it with GuardianPost
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={async () => { await respondSimulation(drill.id, true).catch(() => {}); setDrillResult({ passed: true }); setDrill(null); }}
+            >
+              🗑️ Delete or ignore it
+            </button>
+            <button
+              type="button"
+              className="btn drill-options__risky"
+              onClick={async () => { await respondSimulation(drill.id, false).catch(() => {}); setDrillResult({ passed: false }); setDrill(null); }}
+            >
+              ↩️ Reply, click, or pay
+            </button>
           </div>
+        </div>
+      )}
+
+      {drillResult && stage === "capture" && (
+        <div
+          className="card"
+          style={{
+            padding: "1rem 1.1rem",
+            marginBottom: "1rem",
+            borderLeft: `4px solid ${drillResult.passed ? "var(--sage)" : "var(--rust)"}`,
+            background: drillResult.passed ? "var(--sageSoft)" : "var(--scam-bg)",
+          }}
+        >
+          <strong style={{ display: "block", marginBottom: "0.25rem" }}>
+            {drillResult.passed ? "✓ Nice — that's the safe move" : "⚠️ That would have been risky"}
+          </strong>
+          <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--text-muted)" }}>
+            {drillResult.passed
+              ? "Deleting, ignoring, or checking a suspicious message first is exactly right. This was a practice drill — no harm done."
+              : "Replying, clicking links, or paying is how scams succeed. This was just a practice drill, so you're safe — but with a real scam this could have cost you. When unsure, scan it here or delete it."}
+          </p>
+          <button type="button" className="btn btn-secondary" style={{ marginTop: "0.75rem", fontSize: "0.85rem" }} onClick={() => setDrillResult(null)}>
+            Got it
+          </button>
         </div>
       )}
 
@@ -323,7 +369,7 @@ export default function CheckPage() {
                     <p style={{ color: "var(--muted)", margin: "0 0 1rem" }}>Analysis complete — no detailed result available.</p>
                   </div>
                 )}
-                <button type="button" className="btn btn-primary btn-block" onClick={reset}>Check something else</button>
+                <button type="button" className="btn btn-primary btn-block" onClick={reset}>Scan something else</button>
               </motion.div>
             )}
           </AnimatePresence>
@@ -352,7 +398,7 @@ export default function CheckPage() {
             </div>
 
             <div className="card" style={{ padding: "1.25rem" }}>
-              <div className="eyebrow" style={{ marginBottom: "0.75rem" }}>Your check history</div>
+              <div className="eyebrow" style={{ marginBottom: "0.75rem" }}>Your scan history</div>
               <p style={{ color: "var(--muted)", fontSize: "0.9rem", margin: "0 0 0.85rem" }}>
                 Every scan is saved with signals and verdicts. Review, filter, and share past checks anytime.
               </p>

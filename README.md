@@ -2,7 +2,7 @@
 
 **Bills, messages & scams — explained for your whole family.**
 
-GuardianPost is a family protection hub for **every age** — kids, teens, adults, and seniors. Check suspicious mail and messages, learn with an age-banded Academy, manage a household of up to five family accounts, and review AI-powered risk analysis — all privacy-first and auditable.
+GuardianPost is a family protection hub for **every age** — kids, teens, adults, and seniors. Scan suspicious mail and messages, learn with an age-banded Academy, manage a household of up to five family accounts, and review AI-powered risk analysis — all privacy-first and auditable.
 
 Built for the AI@Home competition track. Runs fully offline with no API keys by default.
 
@@ -14,7 +14,7 @@ Built for the AI@Home competition track. Runs fully offline with no API keys by 
 
 - Scammers target every age — from Robux texts to Medicare calls to fake utility shutoffs.
 - Real bills are dense; families cannot read every message that arrives.
-- GuardianPost gives a plain-English verdict, action steps, education, and a household loop so owners see what members face — while owners use the same check and learn tools as everyone else.
+- GuardianPost gives a plain-English verdict, action steps, education, and a household loop so owners see what members face — while owners use the same scan and learn tools as everyone else.
 
 ---
 
@@ -22,19 +22,20 @@ Built for the AI@Home competition track. Runs fully offline with no API keys by 
 
 | Area | What you get |
 |------|----------------|
-| **Instant check** | Guest try + household photo / upload / paste (owners and members) |
+| **Instant scan** | Guest try + household photo / upload / paste (owners and members) |
 | **Scam-O-Meter & action cards** | 0–100 risk gauge + "what to do now" steps |
-| **Conversational follow-up** | Ask a question about any checked document |
+| **Conversational follow-up** | Ask a question about any scanned document |
 | **Bill explainer** | Line items, due dates, dispute hints |
-| **Add to calendar** | One-tap due-date entry from bill results |
+| **Add to calendar** | One-tap due-date entry from bill results, with "Show message" |
 | **Household accounts** | 1 owner + up to 5 members; sign up, forgot/reset password |
 | **Owner = user + admin** | Owners get every member feature **plus** dashboard, trends, drills, account |
-| **Analysis tab** | Metrics + AI risk profiles (owner sees whole household + own profile) |
-| **Academy** | Courses, lessons, games, quizzes — static + AI-generated |
+| **Analysis tab** | Metrics + AI risk profiles (owner sees whole household + own profile), **TTL-cached with background refresh + manual Refresh button** |
+| **Academy** | Courses, elaborate multi-section lessons, games (incl. **Scam or Safe?** timed triage + **Quiz Challenge**), **Study deck** flashcards — static + AI-generated |
 | **Dashboard & alerts** | Owner sees member activity, mark reviewed, share summaries, alert triage |
-| **Calendar** | Shared due dates from bills |
-| **Phishing drills** | Owner sends practice scams with smart drill suggestions; member responds on Check |
-| **Trending scams** | Regional feed with "matches your scans" personalisation |
+| **Inbox** | Member/owner notification inbox with **archive, restore, clear-all**, and a detail popup |
+| **Calendar** | **Shared household calendar** — every member sees all events; bill due dates auto-added |
+| **Phishing drills** | Owner sends practice scams; member responds on Scan with pass/fail choices |
+| **Trending scams** | Public regional feed with "matches your scans" personalisation |
 | **Weekly digest** | Rolling 7-day household stats on the owner dashboard |
 | **Accessibility** | A+/A−, high contrast, voice read-aloud |
 
@@ -64,7 +65,7 @@ photo / pasted text
 
 ## Quick start
 
-**Requirements:** Python 3.8+, Node 18+ (20 recommended). Tesseract optional for photo OCR.
+**Requirements:** Python **3.11 or 3.12** (3.13 is not supported — the pinned Pillow/pydantic have no 3.13 wheels; `start.sh setup` auto-prefers 3.12/3.11, override with `LS_PYTHON`). Node 18+ (20 recommended). Tesseract optional for photo OCR.
 
 ```bash
 cd GuardianPost
@@ -101,7 +102,7 @@ After schema or model changes:
 | **Member** (Maya) | `maya@demo.guardianpost` | `maya` |
 | **Member** (Ethan) | `ethan@demo.guardianpost` | `ethan` |
 
-Household: **Chen Family**. Seed spreads **102 checks** across **365 days** (Margaret 36, David 24, Maya 18, Ethan 14, Sarah 10), plus drills, quizzes, games, and calendar events.
+Household: **Chen Family**. Seed spreads **102 scans** across **365 days** (Margaret 36, David 24, Maya 18, Ethan 14, Sarah 10), plus drills, quizzes, games, and calendar events.
 
 **Create your own household:** `/signup` → add members at `/account`.
 
@@ -109,15 +110,15 @@ Household: **Chen Family**. Seed spreads **102 checks** across **365 days** (Mar
 
 ## Demo script (~5 minutes)
 
-1. **Home** — paste a scam in **Try free** → instant verdict (no login).
-2. Sign in as **Sarah** → **Household** dashboard + **Analysis** (household tabs).
-3. **Sarah** → **Check** — run a personal scan; use the follow-up box to ask a question about the result.
-4. **Sarah** → **My checks** — personal history only; household-wide activity stays on the dashboard.
+1. **Home** — paste a scam in **Try free** → instant verdict in a popup (no login).
+2. Sign in as **Sarah** → **Household** dashboard + **Analysis** (household tabs; cached, with a Refresh button).
+3. **Sarah** → **Scan** — run a personal scan; use the follow-up box to ask a question about the result.
+4. **Sarah** → **Scan history** — personal history (rich expandable cards); household-wide activity stays on the dashboard.
 5. **Account** — view member admin (four members already linked).
-6. Sign in as **Margaret** → **Check** a message; **Analysis** shows her risk profile.
-7. **Academy** (`/learn`) — pick age band, play a game, generate AI quiz (if LLM on).
-8. **Sarah** → **Drills** — send a practice scam (tip highlights the type Margaret fails most); Margaret responds on Check.
-9. **Calendar**, **Trends** (see "Matches your scans" badges), alert triage (scam → caution → safe order).
+6. Sign in as **Margaret** → **Scan** a message; **Analysis** shows her risk profile.
+7. **Academy** (`/learn`) — pick age band, play **Scam or Safe?**, read an elaborate lesson, flip **Study deck** cards, generate AI quiz (if LLM on).
+8. **Sarah** → **Drills** — send a practice scam; Margaret responds on Scan (Check it / Delete / Reply → pass/fail).
+9. **Calendar** (shared across the family), **Trends** (public; "Matches your scans" badges), **Inbox** archive/clear, alert triage.
 
 ---
 
@@ -125,11 +126,13 @@ Household: **Chen Family**. Seed spreads **102 checks** across **365 days** (Mar
 
 | Path | Who | Purpose |
 |------|-----|---------|
-| `/` | Guest + sign in | Landing, guest check |
+| `/` | Guest + sign in | Landing, guest scan (result in a popup) |
 | `/signup`, `/forgot-password`, `/reset-password` | Auth | Account flows |
-| `/check`, `/history`, `/learn`, `/calendar`, `/analysis` | **Owner + member** | Scan, personal history, Academy, calendar, safety profile |
+| `/check`, `/history`, `/learn`, `/calendar`, `/analysis`, `/alerts` | **Owner + member** | Scan, Scan history, Academy, shared calendar, safety profile, Inbox |
 | `/trends` | Public | Regional trending scams feed |
 | `/dashboard`, `/account`, `/simulate` | **Owner only** | Household admin, member CRUD, drills |
+
+Nav labels: **Scan** (`/check`), **Scan history** (`/history`), **Inbox** (`/alerts`). The `/check` route is unchanged; only the user-facing label is "Scan".
 
 **Login landing:** owners → `/dashboard`; members → `/check`. Owners can reach every member route from the top nav.
 
@@ -182,7 +185,7 @@ GuardianPost/
       models.py            # User, Household, HouseholdEvent, Document, …
       routes/              # auth, documents, household, analysis, content, …
       services/            # pipeline, analysis, household, education_ai, …
-      data/                # courses, lessons, games, quiz, gallery, trends JSON
+      data/                # courses, lessons, games, quiz, triage_messages, gallery, trends JSON
       scripts/seed_demo.py # 365-day demo household
   frontend/
     app/                   # all pages (see FEATURES.md)

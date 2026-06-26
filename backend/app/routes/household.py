@@ -21,6 +21,14 @@ from app.services.household import is_owner
 router = APIRouter(prefix="/household", tags=["household"])
 
 
+def require_owner(user: User = Depends(auth.get_current_user)) -> User:
+    """Declarative owner gate — runs in the dependency layer so non-owners get
+    a clean 403 (rather than leaking body-validation 422s) before the handler."""
+    if not is_owner(user):
+        raise HTTPException(status_code=403, detail="Household owners only")
+    return user
+
+
 @router.get("/overview", response_model=HouseholdOverviewOut)
 def overview(
     user: User = Depends(auth.get_current_user),
@@ -52,7 +60,11 @@ def members(
     ]
 
 
-@router.post("/members", response_model=MemberOut, dependencies=[Depends(auth.csrf_protect)])
+@router.post(
+    "/members",
+    response_model=MemberOut,
+    dependencies=[Depends(auth.csrf_protect), Depends(require_owner)],
+)
 def create_member(
     body: CreateMemberRequest,
     user: User = Depends(auth.get_current_user),

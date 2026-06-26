@@ -3,12 +3,14 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
 
 from fastapi import HTTPException
 from sqlmodel import Session, select
 
+from app.db import engine
 from app.models import Document, Household, HouseholdEvent, ScamAssessment, Simulation, User
 from app.services import llm
 from app.services.household import get_household, is_owner, list_members, member_metrics
@@ -217,7 +219,11 @@ def _ai_inference(
         "issues_faced": issues,
         "drill_stats": drill,
     })
-    raw = llm.chat(system, user_msg)
+    try:
+        raw = llm.chat(system, user_msg)
+    except Exception:
+        # network/timeout/model error → let caller use the template inference
+        return None
     if not raw:
         return None
     text = raw.strip()
@@ -238,16 +244,41 @@ def _ai_inference(
         "source": "ai",
         "composite_risk_score": composite,
         "risk_level": _risk_level(composite),
-        "summary": data.get("summary", ""),
-        "scam_patterns": data.get("scam_patterns", [])[:6],
+        "summary": str(data.get("summary", "")),
+        "scam_patterns": _as_str_list(data.get("scam_patterns"))[:6],
         "issues_summary": [i["category"] for i in issues[:5]],
-        "vulnerabilities": data.get("vulnerabilities", [])[:5],
-        "recommendations": data.get("recommendations", [])[:5],
-        "outlook": data.get("outlook", ""),
+        "vulnerabilities": _as_str_list(data.get("vulnerabilities"))[:5],
+        "recommendations": _as_str_list(data.get("recommendations"))[:5],
+        "outlook": str(data.get("outlook", "")),
     }
 
 
-def build_user_analysis(session: Session, user: User) -> Dict[str, Any]:
+def _as_str_list(value: Any) -> List[str]:
+    """Models sometimes return objects where we expect plain strings; flatten
+    them so InferenceOut (List[str]) validation never fails."""
+    if not isinstance(value, list):
+        return []
+    out: List[str] = []
+    for item in value:
+        if isinstance(item, str):
+            text = item.strip()
+        elif isinstance(item, dict):
+            # prefer a human-readable field, else compact the dict
+            text = str(
+                item.get("text")
+                or item.get("description")
+                or item.get("category")
+                or item.get("name")
+                or ", ".join(f"{k}: {v}" for k, v in item.items())
+            ).strip()
+        else:
+            text = str(item).strip()
+        if text:
+            out.append(text)
+    return out
+
+
+def build_user_analysis(session: Session, user: User, use_ai: bool = True) -> Dict[str, Any]:
     base = member_metrics(session, user)
     drill = _drill_stats(session, user.id)
     signals = _collect_signal_stats(session, user.id)
@@ -280,7 +311,9 @@ def build_user_analysis(session: Session, user: User) -> Dict[str, Any]:
         "due_dates_tracked": upcoming,
     }
     composite = _composite_risk_score(base, drill, signals)
-    inference = _ai_inference(user, metrics, signals, issues, drill, composite)
+    # use_ai=False (household overview) skips the slow per-member LLM call and
+    # uses deterministic inference; full AI detail is on /analysis/user/{id}.
+    inference = _ai_inference(user, metrics, signals, issues, drill, composite) if use_ai else None
     if not inference:
         inference = _template_inference(user, metrics, signals, issues, drill, composite)
 
@@ -322,9 +355,17 @@ def household_analysis(session: Session, owner: User) -> Dict[str, Any]:
     if not hh:
         raise HTTPException(status_code=404, detail="Household not found")
 
-    profiles = [build_user_analysis(session, owner)]
-    for m in list_members(session, owner):
-        profiles.append(build_user_analysis(session, m))
+    # Each profile runs an independent LLM inference (~20-30s). Run them
+    # concurrently with a private session per worker (SQLite is opened with
+    # check_same_thread=False) so household wall-time is one call, not N.
+    members = [owner] + list_members(session, owner)
+
+    def _analyze(u: User) -> Dict[str, Any]:
+        with Session(engine) as s:
+            return build_user_analysis(s, u, use_ai=False)
+
+    with ThreadPoolExecutor(max_workers=min(6, len(members))) as ex:
+        profiles = list(ex.map(_analyze, members))
 
     agg_composite = round(
         sum(p["inference"]["composite_risk_score"] for p in profiles) / len(profiles)
@@ -358,13 +399,16 @@ def household_analysis(session: Session, owner: User) -> Dict[str, Any]:
         ],
     }
 
-    raw = llm.chat(
-        "You are GuardianPost. Return JSON: summary, recommendations (array), outlook.",
-        json.dumps({"household": hh.name, "profiles": [
-            {"name": p["name"], "risk": p["inference"]["composite_risk_score"], "issues": p["issues_faced"][:3]}
-            for p in profiles
-        ]}),
-    )
+    try:
+        raw = llm.chat(
+            "You are GuardianPost. Return JSON: summary, recommendations (array), outlook.",
+            json.dumps({"household": hh.name, "profiles": [
+                {"name": p["name"], "risk": p["inference"]["composite_risk_score"], "issues": p["issues_faced"][:3]}
+                for p in profiles
+            ]}),
+        )
+    except Exception:
+        raw = None
     if raw:
         try:
             text = raw.strip()
@@ -373,10 +417,11 @@ def household_analysis(session: Session, owner: User) -> Dict[str, Any]:
                 text = "\n".join(lines[1:-1] if lines[-1].strip() == "```" else lines[1:])
             data = json.loads(text[text.find("{") : text.rfind("}") + 1])
             household_inference["source"] = "ai"
-            household_inference["summary"] = data.get("summary", household_inference["summary"])
-            if data.get("recommendations"):
-                household_inference["recommendations"] = data["recommendations"][:5]
-            household_inference["outlook"] = data.get("outlook", "")
+            household_inference["summary"] = str(data.get("summary", household_inference["summary"]))
+            recs = _as_str_list(data.get("recommendations"))
+            if recs:
+                household_inference["recommendations"] = recs[:5]
+            household_inference["outlook"] = str(data.get("outlook", ""))
         except (json.JSONDecodeError, ValueError):
             household_inference["outlook"] = "Keep monitoring member activity on the Analysis tab."
 
@@ -386,3 +431,55 @@ def household_analysis(session: Session, owner: User) -> Dict[str, Any]:
         "profiles": profiles,
         "household_inference": household_inference,
     }
+
+
+# ── Cached entry points (used by the routes) ─────────────────────────────────
+# These wrap the heavy builders above with the TTL cache so the Analysis page
+# is instant after the first build, and a manual refresh can force a rebuild.
+
+def cached_user_analysis(session: Session, viewer: User, target_id: Optional[int] = None,
+                         *, force: bool = False) -> Dict[str, Any]:
+    from app.services import analysis_cache
+    # Authorization is enforced here, before any cache read.
+    if target_id is None or target_id == viewer.id:
+        subject_id = viewer.id
+    else:
+        target = session.get(User, target_id)
+        if (
+            not target
+            or not is_owner(viewer)
+            or target.household_id != viewer.household_id
+            or target.role not in ("member", "senior")
+        ):
+            raise HTTPException(status_code=403, detail="Access denied")
+        subject_id = target_id
+
+    subject = f"user:{subject_id}"
+
+    def builder(s: Session) -> Dict[str, Any]:
+        u = s.get(User, subject_id)
+        return build_user_analysis(s, u)
+
+    if force:
+        return analysis_cache.rebuild_now(session, subject, builder)
+    return analysis_cache.get_or_build(session, subject, builder)
+
+
+def cached_household_analysis(session: Session, owner: User, *, force: bool = False) -> Dict[str, Any]:
+    from app.services import analysis_cache
+    if not is_owner(owner):
+        raise HTTPException(status_code=403, detail="Owner access required")
+    hh = get_household(session, owner)
+    if not hh:
+        raise HTTPException(status_code=404, detail="Household not found")
+
+    subject = f"household:{hh.id}"
+    owner_id = owner.id
+
+    def builder(s: Session) -> Dict[str, Any]:
+        o = s.get(User, owner_id)
+        return household_analysis(s, o)
+
+    if force:
+        return analysis_cache.rebuild_now(session, subject, builder)
+    return analysis_cache.get_or_build(session, subject, builder)

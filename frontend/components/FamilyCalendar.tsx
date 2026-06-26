@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   List,
-  Lock,
   Plus,
   Trash2,
   Users,
@@ -56,7 +55,7 @@ const EMPTY_FORM: FormState = {
   all_day: true,
   start_time: "09:00",
   end_time: "10:00",
-  visibility: "private",
+  visibility: "household",
 };
 
 export function FamilyCalendar({ isOwner }: { isOwner: boolean }) {
@@ -72,6 +71,7 @@ export function FamilyCalendar({ isOwner }: { isOwner: boolean }) {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [editing, setEditing] = useState<CalendarFeedItem | null>(null);
   const [detail, setDetail] = useState<CalendarFeedItem | null>(null);
+  const [showMsg, setShowMsg] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -91,6 +91,11 @@ export function FamilyCalendar({ isOwner }: { isOwner: boolean }) {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Collapse the original-message panel whenever a different event is opened.
+  useEffect(() => {
+    setShowMsg(false);
+  }, [detail?.id]);
 
   const filtered = useMemo(() => {
     return feed.filter((e) => {
@@ -123,7 +128,7 @@ export function FamilyCalendar({ isOwner }: { isOwner: boolean }) {
     setForm({
       ...EMPTY_FORM,
       event_date: date ? toIsoDate(date) : todayIso(),
-      visibility: isOwner ? "household" : "private",
+      visibility: "household",
     });
     setModal("create");
     setError("");
@@ -256,7 +261,7 @@ export function FamilyCalendar({ isOwner }: { isOwner: boolean }) {
           <div className="fcal__filters">
             <div className="fcal__filters-title">
               <Users size={16} aria-hidden />
-              {isOwner ? "Household calendars" : "My calendar"}
+              Household calendar
             </div>
             <label className="fcal__filter">
               <input type="checkbox" checked={showBills} onChange={(e) => setShowBills(e.target.checked)} />
@@ -395,7 +400,6 @@ export function FamilyCalendar({ isOwner }: { isOwner: boolean }) {
                         <div className="fcal__agenda-title">{ev.title}</div>
                         <div className="fcal__agenda-meta">
                           {ev.all_day ? "All day" : formatTime12(ev.start_time)} · {ev.assignee_name}
-                          {ev.visibility === "private" && <span className="fcal__private-tag"><Lock size={12} /> Private</span>}
                         </div>
                       </div>
                       {ev.tier && <RiskBadge tier={ev.tier} size="sm" />}
@@ -427,7 +431,18 @@ export function FamilyCalendar({ isOwner }: { isOwner: boolean }) {
             </dl>
             {detail.description && <p className="fcal__detail-desc">{detail.description}</p>}
             {detail.tier && <RiskBadge tier={detail.tier} size="md" />}
+            {showMsg && detail.message && (
+              <div className="fcal__detail-message">
+                <div className="eyebrow" style={{ marginBottom: "0.35rem" }}>Original message</div>
+                <p>&ldquo;{detail.message}&rdquo;</p>
+              </div>
+            )}
             <div className="fcal__detail-actions">
+              {detail.source === "document" && detail.message && (
+                <button type="button" className="btn btn-secondary" onClick={() => setShowMsg((v) => !v)}>
+                  {showMsg ? "Hide message" : "Show message"}
+                </button>
+              )}
               {detail.source === "document" && (
                 <button type="button" className="btn btn-secondary" onClick={() => router.push("/history")}>View scan</button>
               )}
@@ -460,17 +475,7 @@ export function FamilyCalendar({ isOwner }: { isOwner: boolean }) {
               </div>
             )}
             <label className="fcal__field"><span>Notes</span><textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={3} /></label>
-            <fieldset className="fcal__visibility">
-              <legend>Who can see this?</legend>
-              <label>
-                <input type="radio" name="visibility" checked={form.visibility === "private"} onChange={() => setForm({ ...form, visibility: "private" })} />
-                <Lock size={14} aria-hidden /> Only me
-              </label>
-              <label>
-                <input type="radio" name="visibility" checked={form.visibility === "household"} onChange={() => setForm({ ...form, visibility: "household" })} />
-                <Users size={14} aria-hidden /> Whole household
-              </label>
-            </fieldset>
+            <p className="fcal__shared-note"><Users size={14} aria-hidden /> Shared with your whole household.</p>
             {error && <p className="fcal__form-error">{error}</p>}
             <div className="fcal__modal-actions">
               {modal === "edit" && (

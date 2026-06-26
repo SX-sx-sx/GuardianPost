@@ -14,6 +14,7 @@ from typing import Dict, List, Tuple
 from sqlmodel import Session, SQLModel, delete, select
 
 from app.services.drill_templates import DRILL_TEMPLATES
+from app.auth import hash_pin
 from app.db import engine, init_db
 from app import models  # noqa: F401
 from app.models import (
@@ -21,7 +22,6 @@ from app.models import (
     AuditLog,
     CalendarEntry,
     Document,
-    FamilyLink,
     Household,
     HouseholdEvent,
     NotificationLog,
@@ -363,7 +363,6 @@ def _reset(session: Session) -> None:
         HouseholdEvent,
         ScamAssessment,
         Document,
-        FamilyLink,
         User,
         Household,
     ):

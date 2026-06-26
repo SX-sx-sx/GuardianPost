@@ -36,16 +36,16 @@ const PUBLIC_LINKS: NavLink[] = [
 
 const OWNER_LINKS: NavLink[] = [
   { href: "/dashboard", label: "Household", paths: ["/dashboard", "/account", "/trends", "/simulate"] },
-  { href: "/check", label: "Check", paths: ["/check"] },
-  { href: "/history", label: "My checks", paths: ["/history"] },
+  { href: "/check", label: "Scan", paths: ["/check"] },
+  { href: "/history", label: "Scan history", paths: ["/history"] },
   { href: "/calendar", label: "Calendar", paths: ["/calendar"] },
   { href: "/learn", label: "Academy", paths: ["/learn"] },
 ];
 
 const MEMBER_LINKS: NavLink[] = [
   { href: "/check", label: "Home", paths: ["/check"] },
-  { href: "/alerts", label: "Alerts", paths: ["/alerts"] },
-  { href: "/history", label: "My checks", paths: ["/history"] },
+  { href: "/alerts", label: "Inbox", paths: ["/alerts"] },
+  { href: "/history", label: "Scan history", paths: ["/history"] },
   { href: "/calendar", label: "Calendar", paths: ["/calendar"] },
   { href: "/learn", label: "Academy", paths: ["/learn"] },
 ];
@@ -103,9 +103,9 @@ function NavUserMenu({ variant, userName }: { variant: NavVariant; userName?: st
         ]
       : [
           { href: "/analysis", label: "My safety profile", icon: BarChart3 },
-          { href: "/alerts", label: "Alerts", icon: Bell },
+          { href: "/alerts", label: "Inbox", icon: Bell },
           { href: "/check", label: "Security lab", icon: ShieldAlert },
-          { href: "/history", label: "Check history", icon: History },
+          { href: "/history", label: "Scan history", icon: History },
           { href: "/calendar", label: "Calendar", icon: Calendar },
           { href: "/learn", label: "Academy", icon: BookOpen },
           { onClick: signOut, label: "Sign out", icon: LogOut, danger: true },

@@ -137,6 +137,33 @@ class UserSession(SQLModel, table=True):
     created_at: datetime = Field(default_factory=_now)
 
 
+class InboxItemState(SQLModel, table=True):
+    """Per-user state for aggregated inbox items (which have composite keys like
+    "alert-5"/"event-12"). Lets members archive/clear items Outlook-style without
+    touching the underlying alerts/events/drills."""
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    user_id: int = Field(index=True, foreign_key="user.id")
+    item_key: str = Field(index=True)  # matches InboxItem.id
+    state: str = "archived"  # archived
+    created_at: datetime = Field(default_factory=_now)
+
+
+class AnalysisCache(SQLModel, table=True):
+    """Cached safety-profile payloads with a TTL.
+
+    Keyed by `subject` like "user:3" or "household:1". A background warmer
+    regenerates entries near expiry so a profile is ready the instant a user
+    opens the Analysis page. `payload` holds the analysis result dict.
+    """
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    subject: str = Field(index=True, unique=True)  # "user:<id>" | "household:<id>"
+    payload: dict = Field(default_factory=dict, sa_column=Column(JSON))
+    generated_at: datetime = Field(default_factory=_now)
+    expires_at: datetime = Field(default_factory=_now, index=True)
+
+
 class CalendarEntry(SQLModel, table=True):
     """Household calendar — manual events with private or shared visibility."""
 

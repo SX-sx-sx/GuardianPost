@@ -73,7 +73,7 @@ export function AnalysisProfile({ data }: { data: UserAnalysis }) {
 
       {/* ── Activity metrics ── */}
       <motion.div variants={fadeUp} className="analysis-metrics-grid">
-        <MetricCard icon="🔍" label="Checks run" value={String(m.checks_total ?? 0)} />
+        <MetricCard icon="🔍" label="Scans run" value={String(m.checks_total ?? 0)} />
         <MetricCard
           icon="📈"
           label="Avg risk score"
@@ -152,7 +152,7 @@ export function AnalysisProfile({ data }: { data: UserAnalysis }) {
             <p style={{ color: "var(--text-muted)", margin: "0.6rem 0 0" }}>No clear patterns yet — keep checking new messages.</p>
           ) : (
             <ul className="bullet-list">
-              {inf.scam_patterns.map((p) => <li key={p}>{p}</li>)}
+              {inf.scam_patterns.map((p, i) => <li key={i}>{p}</li>)}
             </ul>
           )}
         </div>
@@ -162,7 +162,7 @@ export function AnalysisProfile({ data }: { data: UserAnalysis }) {
             <p style={{ color: "var(--text-muted)", margin: "0.6rem 0 0" }}>No known gaps — great work!</p>
           ) : (
             <ul className="bullet-list bullet-list--muted">
-              {inf.vulnerabilities.map((v) => <li key={v}>{v}</li>)}
+              {inf.vulnerabilities.map((v, i) => <li key={i}>{v}</li>)}
             </ul>
           )}
         </div>
@@ -174,7 +174,7 @@ export function AnalysisProfile({ data }: { data: UserAnalysis }) {
           <div className="eyebrow">Recommended next steps</div>
           <ol className="recommendations-list">
             {inf.recommendations.map((r, i) => (
-              <li key={r}>
+              <li key={i}>
                 <span className="recommendations-list__num">{i + 1}</span>
                 <span>{r}</span>
               </li>

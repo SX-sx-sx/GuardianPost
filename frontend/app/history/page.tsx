@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Search } from "lucide-react";
 import { AuthenticatedLayout } from "@/components/AuthenticatedLayout";
 import { WarmPageHeader } from "@/components/WarmPageHeader";
-import { VerdictCard } from "@/components/VerdictView";
+import { ActivityRow } from "@/components/ActivityRow";
 import { fadeUp, staggerContainer } from "@/lib/motion";
 import { DocumentItem, DrillMember, isOwner, listDocuments, me, personalDocuments, simulationMembers, User } from "@/lib/api";
 
@@ -23,7 +23,7 @@ function buildPatternSummary(flagged: DocumentItem[]): string[] {
   const lines: string[] = [];
   const topType = Object.entries(typeCounts).sort((a, b) => b[1] - a[1])[0];
   if (topType && topType[1] > 1) {
-    lines.push(`Most flagged document type: ${topType[0].replace(/_/g, " ")} (${topType[1]} checks).`);
+    lines.push(`Most flagged document type: ${topType[0].replace(/_/g, " ")} (${topType[1]} scans).`);
   }
   const topSignals = Object.entries(signalCounts)
     .filter(([, c]) => c > 1)
@@ -59,7 +59,6 @@ export default function HistoryPage() {
   const [memberNames, setMemberNames] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
-  const [expandedId, setExpandedId] = useState<number | null>(null);
 
   useEffect(() => {
     me().then((u) => {
@@ -112,7 +111,7 @@ export default function HistoryPage() {
       activePath="/history"
       header={
         <WarmPageHeader
-          eyebrow="Check history"
+          eyebrow="Scan history"
           title="Everything you've scanned"
           subtitle="Bills, messages and notices — with the original text, signals, and your verdict for each one."
         />
@@ -125,7 +124,7 @@ export default function HistoryPage() {
             className={`btn ${scope === "mine" ? "btn-primary" : "btn-secondary"}`}
             onClick={() => { setScope("mine"); setFilter("all"); }}
           >
-            My checks
+            My scans
           </button>
           <button
             type="button"
@@ -205,11 +204,11 @@ export default function HistoryPage() {
         <div className="empty-state card">
           <Search className="empty-state__icon" size={48} strokeWidth={1.5} color="var(--rust)" aria-hidden />
           <h2 className="empty-state__title">
-            {filter === "all" ? "Nothing checked yet" : `No ${FILTER_LABELS[filter].toLowerCase()} checks`}
+            {filter === "all" ? "Nothing scanned yet" : `No ${FILTER_LABELS[filter].toLowerCase()} scans`}
           </h2>
-          <p className="empty-state__text">Run a check to start building your history.</p>
+          <p className="empty-state__text">Run a scan to start building your history.</p>
           <button type="button" className="btn btn-primary" onClick={() => router.push("/check")}>
-            Check something
+            Scan something
           </button>
         </div>
       ) : (
@@ -221,34 +220,12 @@ export default function HistoryPage() {
         >
           {filtered.map((d) => (
             <motion.div key={d.id} variants={fadeUp}>
-              <div
-                className="history-row__meta"
-                style={{ display: "flex", justifyContent: "space-between", alignItems: "center", cursor: "pointer" }}
-                onClick={() => setExpandedId(prev => prev === d.id ? null : d.id)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") setExpandedId(prev => prev === d.id ? null : d.id); }}
-                aria-expanded={expandedId === d.id}
-              >
-                <div style={{ display: "flex", gap: "0.65rem", alignItems: "center", flexWrap: "wrap" }}>
-                  <span
-                    style={{
-                      display: "inline-block", width: 10, height: 10, borderRadius: "50%", flexShrink: 0,
-                      background: d.assessment?.tier === "scam" ? "var(--scam)" : d.assessment?.tier === "caution" ? "var(--caution)" : "var(--safe)",
-                    }}
-                    aria-hidden
-                  />
-                  <span style={{ fontWeight: 600, fontSize: "0.9rem", textTransform: "capitalize" }}>{d.doc_type.replace(/_/g, " ")}</span>
-                  {scope === "household" && d.uploaded_by_id !== user?.id && (
-                    <span style={{ color: "var(--muted)", fontSize: "0.82rem" }}>
-                      {memberNames[d.uploaded_by_id] ?? `Member #${d.uploaded_by_id}`}
-                    </span>
-                  )}
-                  <span style={{ color: "var(--muted)", fontSize: "0.82rem" }}>{new Date(d.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>
-                </div>
-                <span style={{ color: "var(--muted)", fontSize: "0.82rem", flexShrink: 0 }}>{expandedId === d.id ? "▲ Hide" : "▼ Show"}</span>
-              </div>
-              {expandedId === d.id && <VerdictCard doc={d} />}
+              <ActivityRow
+                doc={d}
+                memberName={scope === "household" && d.uploaded_by_id !== user?.id
+                  ? (memberNames[d.uploaded_by_id] ?? `Member #${d.uploaded_by_id}`)
+                  : undefined}
+              />
             </motion.div>
           ))}
         </motion.div>

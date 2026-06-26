@@ -81,12 +81,68 @@ def get_lesson(lesson_id: str) -> LessonOut:
     raise HTTPException(status_code=404, detail="Lesson not found")
 
 
+_TRIAGE_ROUND_SIZE = 8
+
+_BAND_LABELS = {
+    "kids": "Kids",
+    "teens": "Teens",
+    "adults": "Adults",
+    "seniors": "Seniors",
+    "family": "the Family",
+    "all": "Everyone",
+}
+
+
+def _build_triage_game(age_band: Optional[str]) -> Optional[dict]:
+    """Assemble one 'Scam or Safe?' round from the message pool for this band.
+
+    Picks a balanced, shuffled set so the round mixes scam and safe messages
+    and isn't identical every visit. Returns None if there aren't enough.
+    """
+    pool = _load("triage_messages.json")
+    band = age_band or "all"
+    if band != "all":
+        pool = [m for m in pool if m["age_band"] in (band, "all")]
+
+    scams = [m for m in pool if m["label"] == "scam"]
+    safes = [m for m in pool if m["label"] == "safe"]
+    if len(scams) < 2 or len(safes) < 2:
+        return None
+
+    random.shuffle(scams)
+    random.shuffle(safes)
+    half = _TRIAGE_ROUND_SIZE // 2
+    chosen = scams[:half] + safes[:half]
+    # backfill if one side is short so we still reach the round size
+    leftovers = scams[half:] + safes[half:]
+    random.shuffle(leftovers)
+    while len(chosen) < _TRIAGE_ROUND_SIZE and leftovers:
+        chosen.append(leftovers.pop())
+    chosen.sort(key=lambda m: m.get("difficulty", 1))  # ramp easy -> hard
+
+    label = _BAND_LABELS.get(band, "Everyone")
+    return {
+        "id": f"triage-{band}",
+        "title": "Scam or Safe?",
+        "type": "inbox_triage",
+        "age_band": band,
+        "icon": "🛡️",
+        "prompt": f"Sort each message before the timer runs out — built for {label}.",
+        "messages": chosen,
+        "explanation": "The fastest way to get sharp: judge real-looking messages under pressure, just like real life.",
+        "source": "static",
+    }
+
+
 @router.get("/games", response_model=List[GameOut])
 def list_games(age_band: Optional[str] = Query(None)) -> List[GameOut]:
     items = _load("games.json")
     if age_band and age_band != "all":
         items = [g for g in items if g["age_band"] in (age_band, "all")]
-    return [GameOut(**g) for g in items]
+    # The flagship triage game leads the list, freshly assembled per request.
+    triage = _build_triage_game(age_band)
+    games = ([triage] if triage else []) + items
+    return [GameOut(**g) for g in games]
 
 
 @router.post("/generate/lesson", response_model=LessonOut, dependencies=[Depends(auth.csrf_protect)])
@@ -207,13 +263,20 @@ def game_complete(
 ) -> dict:
     hh = get_household(session, user)
     if hh:
+        score_note = f" — scored {body.accuracy}%" if body.accuracy is not None else ""
         emit_event(
             session,
             household_id=hh.id,
             actor_id=user.id,
             event_type="game_played",
-            summary=f"{user.name} completed a safety game: {body.title or body.game_id}",
-            payload={"game_id": body.game_id, "game_type": body.game_type, "title": body.title},
+            summary=f"{user.name} completed a safety game: {body.title or body.game_id}{score_note}",
+            payload={
+                "game_id": body.game_id,
+                "game_type": body.game_type,
+                "title": body.title,
+                "score": body.score,
+                "accuracy": body.accuracy,
+            },
         )
     return {"ok": True}
 

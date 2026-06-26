@@ -124,7 +124,7 @@ export function ShareSheet({
       <button
         type="button"
         className={`btn btn-secondary share-sheet-trigger${compact ? " activity-row__share" : ""}${triggerClassName ? ` ${triggerClassName}` : ""}`}
-        aria-label={`Share verdict: ${scanTitle ?? "check result"}`}
+        aria-label={`Share verdict: ${scanTitle ?? "scan result"}`}
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={openSheet}

@@ -21,9 +21,17 @@ def _parse_date(s: str) -> Optional[date]:
     if not s:
         return None
     s = s.strip()
-    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m-%d-%Y", "%d/%m/%Y"):
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y", "%m-%d-%Y", "%d/%m/%Y",
+                "%B %d, %Y", "%b %d, %Y", "%B %d %Y", "%b %d %Y"):
         try:
             return datetime.strptime(s, fmt).date()
+        except ValueError:
+            continue
+    # Month-and-day with no year (e.g. "April 22") — assume the current year.
+    for fmt in ("%B %d", "%b %d"):
+        try:
+            md = datetime.strptime(s, fmt)
+            return date(date.today().year, md.month, md.day)
         except ValueError:
             continue
     m = re.match(r"^(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})$", s)
@@ -53,11 +61,9 @@ def _user_color(user_id: int, owner_id: int, member_ids: List[int]) -> str:
 
 
 def _can_view_entry(user: User, entry: CalendarEntry, owner: bool) -> bool:
-    if owner and user.household_id == entry.household_id:
-        return True
-    if entry.created_by_id == user.id:
-        return True
-    return entry.visibility == "household"
+    # Shared household calendar: every member (and the owner) sees every event
+    # in their household, regardless of who created it.
+    return user.household_id == entry.household_id
 
 
 def household_people(session: Session, user: User) -> List[Dict[str, Any]]:
@@ -65,12 +71,10 @@ def household_people(session: Session, user: User) -> List[Dict[str, Any]]:
     if not hh:
         return [{"id": user.id, "name": user.name, "role": user.role, "color": _OWNER_COLOR}]
     owner = session.get(User, hh.owner_id)
-    if is_owner(user) and owner:
-        members = list_members(session, owner)
-        member_ids = [m.id for m in members]
-    else:
-        members = [user]
-        member_ids = [user.id]
+    # Shared calendar: every household member can see everyone, so resolve the
+    # full member roster regardless of who is viewing.
+    members = list_members(session, owner) if owner else [user]
+    member_ids = [m.id for m in members]
     people: List[Dict[str, Any]] = []
     if owner:
         people.append(
@@ -148,6 +152,7 @@ def build_feed(session: Session, user: User) -> List[Dict[str, Any]]:
                 "created_by_name": name_by_id.get(doc.uploaded_by_id, "Household"),
                 "document_id": doc.id,
                 "entry_id": None,
+                "message": (doc.redacted_text or "")[:600],
             }
         )
 

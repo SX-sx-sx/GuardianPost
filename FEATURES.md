@@ -1,6 +1,6 @@
 # GuardianPost — Feature Guide
 
-**GuardianPost** is a family protection hub for **every age** — kids, teens, adults, and seniors. It checks bills, messages, and scams; educates with courses and games; coordinates households; and surfaces AI risk analysis for owners and members.
+**GuardianPost** is a family protection hub for **every age** — kids, teens, adults, and seniors. It scans bills, messages, and scams; educates with courses and games; coordinates households; and surfaces AI risk analysis for owners and members.
 
 **Tagline:** *Bills, messages & scams — explained for your whole family.*
 
@@ -10,31 +10,31 @@
 
 | Pillar | Summary |
 |--------|---------|
-| **Check** | Photo, upload, or paste → rules-based verdict + action steps |
-| **Academy** | Age-banded courses, lessons, games, quizzes (static + AI) |
-| **Household** | Owner + up to 5 members, aggregated metrics, events |
-| **Analysis** | Per-account and household AI risk profiles |
-| **Alerts** | Owner notified when members hit caution/scam tiers |
+| **Scan** | Photo, upload, or paste → rules-based verdict + action steps (`/check` route) |
+| **Academy** | Age-banded courses, elaborate lessons, games (incl. **Scam or Safe?** triage + **Quiz Challenge**), **Study deck** flashcards (static + AI) |
+| **Household** | Owner + up to 5 members, aggregated metrics, events, **shared calendar** |
+| **Analysis** | Per-account and household AI risk profiles, **TTL-cached + background-refreshed** |
+| **Alerts / Inbox** | Owner notified when members hit caution/scam tiers; inbox with archive / clear |
 
 ---
 
 ## User roles & pages
 
-Modeled after **Google Family Link / Apple Family Sharing**: the household owner is a **full user** (check, history, calendar, Academy, analysis) **plus** admin tools (dashboard, account, drills, trends).
+Modeled after **Google Family Link / Apple Family Sharing**: the household owner is a **full user** (scan, history, calendar, Academy, analysis) **plus** admin tools (dashboard, account, drills, trends).
 
 | Role | Auth | Default landing | Pages |
 |------|------|-----------------|-------|
-| **Guest** | None | `/` | Guest check, sign up, sign in |
+| **Guest** | None | `/` | Guest scan, sign up, sign in |
 | **Owner** | Email + password | `/dashboard` | **All member pages** + `/dashboard`, `/account`, `/simulate`, `/trends` |
-| **Member** | Email + password | `/check` | `/check`, `/history`, `/analysis`, `/learn`, `/calendar` |
+| **Member** | Email + password | `/check` | `/check`, `/history`, `/analysis`, `/learn`, `/calendar`, `/alerts` |
 
 ### Owner navigation (top bar)
 
 | Link | Route |
 |------|-------|
 | Household | `/dashboard` (+ `/account`, `/trends`, `/simulate` highlight active) |
-| Check | `/check` |
-| My checks | `/history` (owner's **personal** scans only) |
+| Scan | `/check` |
+| Scan history | `/history` (owner's **personal** scans only) |
 | Calendar | `/calendar` |
 | Academy | `/learn` |
 
@@ -45,7 +45,8 @@ Modeled after **Google Family Link / Apple Family Sharing**: the household owner
 | Link | Route |
 |------|-------|
 | Home | `/check` |
-| My checks | `/history` |
+| Inbox | `/alerts` |
+| Scan history | `/history` |
 | Calendar | `/calendar` |
 | Academy | `/learn` |
 
@@ -53,14 +54,15 @@ Modeled after **Google Family Link / Apple Family Sharing**: the household owner
 
 | Path | Purpose | Access |
 |------|---------|--------|
-| `/` | Home — guest check, sign in, demo accounts | Public |
+| `/` | Home — guest scan (popup result), sign in, demo accounts | Public |
 | `/signup` | Create owner account + household | Public |
 | `/forgot-password` | Request reset link (demo exposes URL) | Public |
 | `/reset-password?token=` | Set new password | Public |
-| `/check` | Security Lab — camera / upload / paste → full pipeline | Owner + member |
-| `/history` | Filterable personal check archive | Owner + member |
-| `/learn` | Academy — courses, lessons, games, gallery, quiz | Public browse; auth to generate |
-| `/calendar` | Shared due dates from bills | Owner + member |
+| `/check` | Security Lab ("Scan") — camera / upload / paste → full pipeline | Owner + member |
+| `/history` | Filterable Scan history (rich expandable cards) | Owner + member |
+| `/learn` | Academy — courses, lessons, games (Scam or Safe?, Quiz Challenge), Study deck | Public browse; auth to generate |
+| `/calendar` | Shared household calendar (all members see all events) + bill due dates | Owner + member |
+| `/alerts` | Inbox — notifications with archive / restore / clear-all + detail popup | Owner + member |
 | `/analysis` | Risk metrics + AI inference | Owner (household tabs) + member (solo) |
 | `/dashboard` | Alerts, documents, household overview | Owner only |
 | `/account` | Create / remove / reset member passwords (max 5) | Owner only |
@@ -102,12 +104,12 @@ Modeled after **Google Family Link / Apple Family Sharing**: the household owner
 
 ## Tier 1 — Core protection
 
-### Instant check
-- **Guest:** `POST /check/guest` — home page paste, no save; max 10,000 characters
-- **Household user:** `POST /documents` at `/check` — camera, file upload, paste (owners and members)
-- **Scam-O-Meter** — 0–100 gauge (Safe / Caution / Scam)
+### Instant scan
+- **Guest:** `POST /check/guest` — home page paste, result shown in a **popup** (no save); max 10,000 characters
+- **Household user:** `POST /documents` at `/check` (labelled **Scan**) — camera, file upload, paste (owners and members)
+- **Scam-O-Meter** — 0–100 gauge (Safe / Caution / Scam). Verdict is rules-only (`scam_engine.py`, ~17 weighted signals incl. advance-fee, smishing, tech-support, account-suspension, gov/SSN threat, emergency/secrecy); thresholds: scam ≥ 42, caution ≥ 18.
 - **Action cards** — numbered "what to do now" steps (`action_steps.py`)
-- **Conversational follow-up** — ask a question about any checked document (`POST /documents/{id}/ask`)
+- **Conversational follow-up** — ask a question about any scanned document (`POST /documents/{id}/ask`)
 - **Add to calendar** — one-tap due-date entry appears when a bill has a due date
 - **Voice read-aloud** — browser TTS (`VoiceReader.tsx`)
 - **Privacy badge** — personal details removed before any AI processing; text not stored in plain form
@@ -115,8 +117,8 @@ Modeled after **Google Family Link / Apple Family Sharing**: the household owner
 - **Member first-login tip** — age-band-specific safety tip shown once on first visit
 
 ### Document history
-- `/history` — filter All / Safe / Caution / Scam; expand any item to see full verdict detail
-- Owners can toggle between **My checks** and **Whole household** view
+- `/history` (**Scan history**) — filter All / Safe / Caution / Scam; rich expandable cards (shared `ActivityRow`, same as the dashboard feed)
+- Owners can toggle between **My scans** and **Whole household** view
 - Pattern summary: repeated signals and most-flagged document types highlighted when ≥3 flagged items
 - `GET /documents` — members see own docs; owners get household scope from API but **history page filters to personal scans** via `personalDocuments()` in `api.ts`
 - Dashboard `/dashboard` shows **household-wide** activity feed
@@ -141,8 +143,10 @@ Modeled after **Google Family Link / Apple Family Sharing**: the household owner
 - Line items, due dates, dispute hints (`bill_explainer.py`, `BillBreakdownCard`)
 
 ### Shared calendar
-- `GET /calendar` — due dates from checked documents
-- `POST /calendar` — add entry manually or from a check result
+- **Fully shared** — every household member (and the owner) sees all events, with each person's real name and colour
+- `GET /calendar/feed` — merged manual entries + bill due dates from scanned documents (date parser handles `YYYY-MM-DD`, `MM/DD/YYYY`, and `Month DD, YYYY`)
+- `POST /calendar/entries` — add entry manually or auto-added from a scan with a due date
+- Bill-derived events carry the redacted message; the event detail has a **Show message** button to reveal it
 
 ### Compare similar checks
 - `compare.py` — overlapping scam signal IDs on each document
@@ -160,16 +164,18 @@ Modeled after **Google Family Link / Apple Family Sharing**: the household owner
 ### GuardianPost Academy (`/learn`)
 Age bands: **All · Kids 8–12 · Teens · Adults · Seniors · Families**
 
+**Tabs:** Courses · Lessons · Games · **Study deck** (the Quiz tab is gone — it's now a "Quiz Challenge" card inside Games).
+
 | Content | Static JSON | Dynamic |
 |---------|-------------|---------|
-| 6 courses | `courses.json` | — |
-| 18 lessons | `lessons.json` | `POST /content/generate/lesson` |
-| 9 games | `games.json` | `POST /content/generate/game` |
-| Quiz bank | `quiz_questions.json` | `POST /content/generate/quiz` |
-| Scam gallery | `scam_gallery.json` | — |
+| 12 courses | `courses.json` | — |
+| 36 elaborate lessons (intro, objectives, multi-section + examples, recap) | `lessons.json` | `POST /content/generate/lesson` |
+| 9 games + **Scam or Safe?** triage round | `games.json`, `triage_messages.json` | `POST /content/generate/game` |
+| Quiz bank (played as "Quiz Challenge") | `quiz_questions.json` | `POST /content/generate/quiz` |
+| Study deck flashcards (flip to reveal; reshuffles each visit) | `scam_gallery.json` | — |
 | Trending scams | `trending_scams.json` | — |
 
-Game types: **scenario quiz**, **red flag hunt**, **match pairs** (`AcademyGame.tsx`).
+Game types: **inbox_triage** (timed "Scam or Safe?" with score/streak/lives + miss review), **scenario quiz**, **red flag hunt**, **match pairs** (`AcademyGame.tsx`).
 
 Browse Academy without sign-in; sign in to generate AI content and submit quizzes.
 
@@ -266,9 +272,14 @@ The LLM **never** changes the verdict — it only generates the plain-English ex
 ### Analysis
 | Method | Path | Notes |
 |--------|------|-------|
-| GET | `/analysis/me` | |
-| GET | `/analysis/user/{id}` | Owner only |
-| GET | `/analysis/household` | Owner only |
+| GET | `/analysis/me` | TTL-cached |
+| GET | `/analysis/user/{id}` | Owner only, TTL-cached |
+| GET | `/analysis/household` | Owner only, TTL-cached |
+| POST | `/analysis/me/refresh` | Force rebuild (manual Refresh button) |
+| POST | `/analysis/user/{id}/refresh` | Owner only |
+| POST | `/analysis/household/refresh` | Owner only |
+
+Profiles are cached per subject with a TTL (`LS_ANALYSIS_CACHE_TTL_MINUTES`, default 360) and a background warmer regenerates expiring entries so the page is instant on open; the **Refresh** button forces a rebuild.
 
 ### Content / Academy
 | Method | Path | Notes |
@@ -289,8 +300,10 @@ The LLM **never** changes the verdict — it only generates the plain-English ex
 | Method | Path | Notes |
 |--------|------|-------|
 | GET | `/family/feed` | Owner dashboard data |
-| GET | `/alerts/inbox` | Owner alert list |
-| PATCH | `/alerts/inbox/mark-seen` | Bulk mark as seen |
+| GET | `/alerts/inbox` | `?view=active\|archived` |
+| POST | `/alerts/inbox/mark-seen` | Bulk mark as seen |
+| POST | `/alerts/inbox/archive` | Archive / restore one item |
+| POST | `/alerts/inbox/clear` | Archive all visible items |
 | PATCH | `/alerts/{id}?status=` | seen / resolved |
 | POST | `/alerts/{id}/remind` | |
 | GET | `/alerts/notifications` | Mock SMS/email log |

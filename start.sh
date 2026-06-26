@@ -25,9 +25,24 @@ mkdir -p "$RUN_DIR"
 
 py() { "$VENV/bin/python" "$@"; }
 
+# Pinned deps (Pillow 10.0.1, pydantic 2.5.3) have no prebuilt wheels for
+# Python 3.13+, so pip falls back to a source build that fails. Prefer a
+# 3.11/3.12 interpreter when available; allow override via LS_PYTHON.
+pick_python() {
+  if [ -n "${LS_PYTHON:-}" ]; then echo "$LS_PYTHON"; return; fi
+  for cand in python3.12 python3.11; do
+    if command -v "$cand" >/dev/null 2>&1; then echo "$cand"; return; fi
+  done
+  echo "python3"
+}
+
 setup() {
   echo "==> Backend: virtualenv + dependencies"
-  [ -d "$VENV" ] || python3 -m venv "$VENV"
+  if [ ! -d "$VENV" ]; then
+    PYTHON_BIN="$(pick_python)"
+    echo "    using $PYTHON_BIN ($("$PYTHON_BIN" --version 2>&1))"
+    "$PYTHON_BIN" -m venv "$VENV"
+  fi
   "$VENV/bin/pip" install --upgrade pip -q
   "$VENV/bin/pip" install -q -r "$BACKEND/requirements.txt"
   [ -f "$BACKEND/.env" ] || cp "$BACKEND/.env.example" "$BACKEND/.env"

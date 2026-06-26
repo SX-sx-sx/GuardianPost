@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
   Bell,
@@ -17,6 +17,7 @@ import {
   Shield,
   Sparkles,
   Users,
+  X,
   Zap,
 } from "lucide-react";
 import { WarmTopNav } from "@/components/WarmTopNav";
@@ -46,7 +47,7 @@ const MOMENTS = [
     who: "Teen",
     title: "“Free Robux if you click this link”",
     story:
-      "Ethan screenshots the DM before replying. The check catches urgency and impersonation; Academy drills reinforce what to ignore.",
+      "Ethan screenshots the DM before replying. The scan catches urgency and impersonation; Academy drills reinforce what to ignore.",
     outcome: "Likely scam",
     outcomeClass: "scam",
     icon: Zap,
@@ -57,17 +58,47 @@ const MOMENTS = [
     title: "A utility bill that might be real — or might not",
     story:
       "Sarah uploads a scanned bill. She gets line items, a due date, and plain language on whether it looks legitimate — then shares the summary with family.",
-    outcome: "Explained",
+    outcome: "Looks safe",
     outcomeClass: "safe",
     icon: Users,
     accent: "sage",
+  },
+  {
+    who: "Adult",
+    title: "“Your package shipped — track it in the app”",
+    story:
+      "David pastes a delivery text he wasn't sure about. GuardianPost finds no scam signals and confirms it looks safe — so he can relax instead of worrying.",
+    outcome: "Looks safe",
+    outcomeClass: "safe",
+    icon: Shield,
+    accent: "sage",
+  },
+  {
+    who: "Adult",
+    title: "“Your bank account is locked — verify now”",
+    story:
+      "A text urges David to confirm his password at a look-alike link. GuardianPost flags the lockout pressure and credential request and tells him to open his real bank app instead.",
+    outcome: "Likely scam",
+    outcomeClass: "scam",
+    icon: Lock,
+    accent: "rust",
+  },
+  {
+    who: "Senior",
+    title: "A caller claims a grandchild is in jail",
+    story:
+      "Margaret hears a panicked voice asking for secret bail money. GuardianPost recognizes the emergency-and-secrecy pattern and reminds her to hang up and call family on a known number.",
+    outcome: "Likely scam",
+    outcomeClass: "scam",
+    icon: Bell,
+    accent: "amber",
   },
 ] as const;
 
 const FIT_POINTS = [
   "Worry about parents, kids, or grandparents clicking scam links",
   "Get bills, texts, or emails you cannot tell are real",
-  "Want one calm place to check, learn, and share results",
+  "Want one calm place to scan, learn, and share results",
   "Are tired of everyone guessing alone without a shared picture",
 ];
 
@@ -97,11 +128,11 @@ const STEPS = [
 
 const FAQS = [
   {
-    q: "What's the difference between a guest check and signing in?",
-    a: "Guest check on the home page gives you an instant verdict with no account. Signing in saves every check to your history, unlocks the Academy, and connects your household.",
+    q: "What's the difference between a guest scan and signing in?",
+    a: "Guest scan on the home page gives you an instant verdict with no account. Signing in saves every scan to your history, unlocks the Academy, and connects your household.",
   },
   {
-    q: "Can the household owner check messages too?",
+    q: "Can the household owner scan messages too?",
     a: "Yes. Owners use the same Security Lab as members — plus the household dashboard, trends, drills, and member admin.",
   },
   {
@@ -150,14 +181,14 @@ export default function HomePage() {
     setLoginError("");
     setGuestResult(null);
     if (text.length < GUEST_MIN_CHARS) {
-      setGuestError("Please paste at least a few words to check.");
+      setGuestError("Please paste at least a few words to scan.");
       return;
     }
     setGuestBusy(true);
     try {
       setGuestResult(await guestCheck(text));
     } catch (e) {
-      setGuestError(e instanceof Error ? e.message : "Check failed");
+      setGuestError(e instanceof Error ? e.message : "Scan failed");
     } finally {
       setGuestBusy(false);
     }
@@ -185,8 +216,70 @@ export default function HomePage() {
           transition: { duration: 3.2 + i * 0.4, repeat: Infinity, ease: "easeInOut" as const, delay: i * 0.15 },
         };
 
+  // Close the guest-result modal on Escape, and lock background scroll while open.
+  useEffect(() => {
+    if (!guestResult) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setGuestResult(null); };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [guestResult]);
+
   return (
     <main className="landing">
+      <AnimatePresence>
+        {guestResult && (
+          <motion.div
+            className="scan-modal__backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setGuestResult(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Scan result"
+          >
+            <motion.div
+              className="scan-modal glass glass-strong"
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
+              animate={reduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: 8 }}
+              transition={{ duration: 0.25 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="scan-modal__close"
+                onClick={() => setGuestResult(null)}
+                aria-label="Close scan result"
+              >
+                <X size={20} />
+              </button>
+              <CheckResultView result={guestResult} privacyNote={guestResult.privacy_note} messageText={guestText} />
+              <div className="scan-modal__cta" style={{ background: guestResult.tier === "safe" ? "var(--sageSoft)" : guestResult.tier === "caution" ? "var(--caution-bg)" : "var(--scam-bg)", borderLeft: `4px solid ${guestResult.tier === "safe" ? "var(--sage)" : guestResult.tier === "caution" ? "var(--caution)" : "var(--rust)"}` }}>
+                <p style={{ margin: 0, fontWeight: 650, fontSize: "0.93rem" }}>
+                  {guestResult.tier === "safe"
+                    ? "Checked this one — protect your family too"
+                    : guestResult.tier === "caution"
+                    ? "Worth watching out for — your family deserves this protection"
+                    : "Keep your family safe from this kind of scam"}
+                </p>
+                <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--muted)" }}>
+                  {guestResult.tier === "safe"
+                    ? "Create a free household account to save history, share results, and run family drills."
+                    : "Sign up free to save this result, alert family members, and track future scans."}
+                </p>
+                <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                  <Link href="/signup" className="btn btn-primary" style={{ fontSize: "0.88rem" }}>Create free account</Link>
+                  <button type="button" className="btn btn-secondary" style={{ fontSize: "0.88rem" }} onClick={() => { setGuestResult(null); const el = document.querySelector<HTMLInputElement>(".landing-card input[type=email]"); el?.focus(); }}>Sign in</button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <div className="landing__bg" aria-hidden />
       <div className="landing__orb landing__orb--rust" aria-hidden />
       <div className="landing__orb landing__orb--sage" aria-hidden />
@@ -208,7 +301,7 @@ export default function HomePage() {
               Bills, messages &amp; scams — explained for your whole family.
             </motion.h1>
             <motion.p variants={slideInLeft} className="landing-hero__lead">
-              From a sketchy text to a bill you cannot decode — check it in plain English, build skills in the Academy, and loop in family when it matters.
+              From a sketchy text to a bill you cannot decode — scan it for a plain-English verdict, build skills in the Academy, and loop in family when it matters.
             </motion.p>
             <motion.div variants={fadeUp} className="landing-hero__pills">
               {TRUST_PILLS.map(({ icon: Icon, label }, i) => (
@@ -275,33 +368,6 @@ export default function HomePage() {
                 <ArrowRight size={17} aria-hidden />
               </motion.button>
               <p className="landing-card__hint">No account · Results in seconds</p>
-              {guestResult && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  transition={{ duration: 0.35 }}
-                >
-                  <CheckResultView result={guestResult} privacyNote={guestResult.privacy_note} messageText={guestText} />
-                  <div style={{ marginTop: "0.85rem", padding: "1rem", borderRadius: 12, display: "grid", gap: "0.5rem", background: guestResult.tier === "safe" ? "var(--sageSoft)" : guestResult.tier === "caution" ? "var(--caution-bg)" : "var(--scam-bg)", borderLeft: `4px solid ${guestResult.tier === "safe" ? "var(--sage)" : guestResult.tier === "caution" ? "var(--caution)" : "var(--rust)"}` }}>
-                    <p style={{ margin: 0, fontWeight: 650, fontSize: "0.93rem" }}>
-                      {guestResult.tier === "safe"
-                        ? "Checked this one — protect your family too"
-                        : guestResult.tier === "caution"
-                        ? "Worth watching out for — your family deserves this protection"
-                        : "Keep your family safe from this kind of scam"}
-                    </p>
-                    <p style={{ margin: 0, fontSize: "0.85rem", color: "var(--muted)" }}>
-                      {guestResult.tier === "safe"
-                        ? "Create a free household account to save history, share results, and run family drills."
-                        : "Sign up free to save this result, alert family members, and track future checks."}
-                    </p>
-                    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-                      <Link href="/signup" className="btn btn-primary" style={{ fontSize: "0.88rem" }}>Create free account</Link>
-                      <button type="button" className="btn btn-secondary" style={{ fontSize: "0.88rem" }} onClick={() => { const el = document.querySelector<HTMLInputElement>(".landing-card input[type=email]"); el?.focus(); }}>Sign in</button>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
             </motion.div>
 
             <motion.div variants={popIn} className="landing-card" whileHover={reduceMotion ? undefined : { y: -3 }}>

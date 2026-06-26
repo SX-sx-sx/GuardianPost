@@ -38,7 +38,7 @@ _sessions: Dict[str, _SessionRecord] = {}
 
 # ── Simple in-process rate limiter (per-key sliding window) ──────────────────
 _rate_attempts: Dict[str, List[float]] = defaultdict(list)
-_RATE_WINDOW = 900   # 15-minute window
+_RATE_WINDOW = 30    # 30-second window
 _RATE_MAX = 10       # max attempts before lockout
 
 
@@ -50,7 +50,7 @@ def check_rate_limit(key: str) -> None:
     if len(_rate_attempts[key]) >= _RATE_MAX:
         raise HTTPException(
             status_code=429,
-            detail="Too many attempts. Please wait 15 minutes before trying again.",
+            detail="Too many attempts. Please wait 30 seconds before trying again.",
         )
     _rate_attempts[key].append(now)
     # Periodically sweep the dict to prevent unbounded memory growth.

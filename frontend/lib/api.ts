@@ -152,6 +152,7 @@ export interface CalendarFeedItem {
   created_by_name: string;
   document_id?: number | null;
   entry_id?: number | null;
+  message?: string | null;
 }
 
 export interface CalendarPerson {
@@ -178,6 +179,7 @@ export interface InboxItem {
   href: string;
   tier?: Tier | null;
   unread: boolean;
+  archived?: boolean;
   created_at: string;
 }
 
@@ -255,6 +257,7 @@ export interface Course {
 export interface LessonSection {
   heading: string;
   body: string;
+  example?: string | null;
 }
 
 export interface Lesson {
@@ -263,15 +266,29 @@ export interface Lesson {
   title: string;
   age_band: AgeBand;
   duration_min: number;
+  intro?: string | null;
+  objectives?: string[];
   sections: LessonSection[];
   key_takeaway: string;
+  recap?: string[];
   source: string;
+}
+
+export interface TriageMessage {
+  id: string;
+  channel: string;
+  sender: string;
+  text: string;
+  label: "scam" | "safe";
+  difficulty: number;
+  red_flags: string[];
+  why: string;
 }
 
 export interface Game {
   id: string;
   title: string;
-  type: "scenario_quiz" | "red_flag_hunt" | "match_pairs";
+  type: "scenario_quiz" | "red_flag_hunt" | "match_pairs" | "inbox_triage";
   age_band: AgeBand;
   icon: string;
   scenario?: string;
@@ -281,6 +298,7 @@ export interface Game {
   content?: string;
   flags?: string[];
   pairs?: { left: string; right: string }[];
+  messages?: TriageMessage[];
   explanation: string;
   source: string;
 }
@@ -300,9 +318,13 @@ function readCookie(name: string): string {
   return match ? decodeURIComponent(match.split("=")[1]) : "";
 }
 
-async function handle<T>(res: Response): Promise<T> {
+async function handle<T>(res: Response, opts?: { authRedirect?: boolean }): Promise<T> {
+  const authRedirect = opts?.authRedirect ?? true;
   if (!res.ok) {
-    if (res.status === 401) {
+    // A 401 normally means an expired/absent session, so redirect to sign in.
+    // Login endpoints opt out (authRedirect: false): there a 401 is bad
+    // credentials, and we want to surface the backend's message instead.
+    if (res.status === 401 && authRedirect) {
       if (typeof window !== "undefined") window.location.href = "/?session_expired=1";
       throw new Error("Your session expired. Redirecting to sign in…");
     }
@@ -325,7 +347,7 @@ export async function login(email: string, password: string): Promise<User> {
     credentials: "include",
     body: JSON.stringify({ email, password }),
   });
-  return handle<User>(res);
+  return handle<User>(res, { authRedirect: false });
 }
 
 export async function loginLegacy(name: string, pin: string): Promise<User> {
@@ -335,7 +357,7 @@ export async function loginLegacy(name: string, pin: string): Promise<User> {
     credentials: "include",
     body: JSON.stringify({ name, pin }),
   });
-  return handle<User>(res);
+  return handle<User>(res, { authRedirect: false });
 }
 
 export async function signup(params: {
@@ -481,12 +503,17 @@ export async function changeMyPassword(currentPassword: string, newPassword: str
   await handle<{ ok: boolean }>(res);
 }
 
-export async function recordGameComplete(gameId: string, title: string, gameType: string): Promise<void> {
+export async function recordGameComplete(
+  gameId: string,
+  title: string,
+  gameType: string,
+  result?: { score?: number; accuracy?: number },
+): Promise<void> {
   await fetch(`${BASE}/content/game/complete`, {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json", "X-CSRF-Token": readCookie("ls_csrf") },
-    body: JSON.stringify({ game_id: gameId, title, game_type: gameType }),
+    body: JSON.stringify({ game_id: gameId, title, game_type: gameType, ...result }),
   });
 }
 
@@ -502,12 +529,18 @@ export interface AnalysisInference {
   outlook: string;
 }
 
+export interface CacheMeta {
+  generated_at?: string | null;
+  fresh?: boolean;
+}
+
 export interface UserAnalysis {
   user_id: number;
   name: string;
   email: string;
   role: string;
   age_band: string;
+  _cache?: CacheMeta;
   metrics: Record<string, unknown> & {
     checks_total?: number;
     tiers?: { safe: number; caution: number; scam: number };
@@ -529,6 +562,7 @@ export interface UserAnalysis {
 export interface HouseholdAnalysis {
   household_id: number;
   household_name: string;
+  _cache?: CacheMeta;
   profiles: UserAnalysis[];
   household_inference: {
     source: string;
@@ -554,6 +588,27 @@ export async function householdAnalysis(): Promise<HouseholdAnalysis> {
 export async function memberAnalysis(userId: number): Promise<UserAnalysis> {
   const res = await fetch(`${BASE}/analysis/user/${userId}`, { credentials: "include" });
   return handle<UserAnalysis>(res);
+}
+
+function csrfPost(path: string) {
+  return fetch(`${BASE}${path}`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": readCookie("ls_csrf") },
+    body: "{}",
+  });
+}
+
+export async function refreshMyAnalysis(): Promise<UserAnalysis> {
+  return handle<UserAnalysis>(await csrfPost("/analysis/me/refresh"));
+}
+
+export async function refreshHouseholdAnalysis(): Promise<HouseholdAnalysis> {
+  return handle<HouseholdAnalysis>(await csrfPost("/analysis/household/refresh"));
+}
+
+export async function refreshMemberAnalysis(userId: number): Promise<UserAnalysis> {
+  return handle<UserAnalysis>(await csrfPost(`/analysis/user/${userId}/refresh`));
 }
 
 export async function logout(): Promise<void> {
@@ -646,9 +701,27 @@ export async function listNotifications(): Promise<NotificationItem[]> {
   return handle<NotificationItem[]>(res);
 }
 
-export async function inboxFeed(): Promise<InboxItem[]> {
-  const res = await fetch(`${BASE}/alerts/inbox`, { credentials: "include" });
+export async function inboxFeed(view: "active" | "archived" = "active"): Promise<InboxItem[]> {
+  const res = await fetch(`${BASE}/alerts/inbox?view=${view}`, { credentials: "include" });
   return handle<InboxItem[]>(res);
+}
+
+export async function archiveInboxItem(itemId: string, archived = true): Promise<void> {
+  await fetch(`${BASE}/alerts/inbox/archive`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": readCookie("ls_csrf") },
+    body: JSON.stringify({ item_id: itemId, archived }),
+  });
+}
+
+export async function clearInbox(): Promise<{ ok: boolean; cleared: number }> {
+  const res = await fetch(`${BASE}/alerts/inbox/clear`, {
+    method: "POST",
+    credentials: "include",
+    headers: { "X-CSRF-Token": readCookie("ls_csrf") },
+  });
+  return handle<{ ok: boolean; cleared: number }>(res);
 }
 
 export async function markInboxSeen(): Promise<{ ok: boolean; marked: number }> {

@@ -799,7 +799,7 @@ h1, h2, h3, .font-display {
 
 /* ------------------------------------------------------- Academy */
 
-.academy-shell { max-width: 960px; }
+.academy-shell { max-width: 1400px; }
 
 .academy-hero { padding: 1.35rem 1.5rem; margin-bottom: 1rem; }
 
@@ -925,6 +925,298 @@ h1, h2, h3, .font-display {
   background: var(--safe-bg);
 }
 
+/* ── Scam or Safe? triage game ─────────────────────────────────────────── */
+.academy-card--flagship {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+  background: linear-gradient(135deg, var(--brand-soft, rgba(0,0,0,0.04)), transparent);
+}
+
+.triage-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.triage-hud__stats { display: flex; align-items: center; gap: 0.5rem; }
+.triage-hud__hearts { font-size: 1rem; letter-spacing: 1px; }
+.triage-hud__chip {
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--background);
+}
+.triage-hud__streak { background: var(--caution-bg, #fff3e0); color: var(--caution, #b26b00); }
+
+.triage-progress { font-size: 0.8rem; color: var(--text-muted); margin: 0.6rem 0 0.3rem; }
+
+.triage-timer {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--background);
+  overflow: hidden;
+}
+.triage-timer__bar {
+  height: 100%;
+  background: var(--safe);
+  transition: width 0.1s linear;
+}
+.triage-timer.is-low .triage-timer__bar { background: var(--scam); }
+
+.triage-card {
+  margin: 0.9rem 0;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: var(--background);
+  border: 1px solid var(--glass-border, rgba(0,0,0,0.08));
+}
+.triage-card__from {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+.triage-card__channel { font-weight: 700; }
+.triage-card__text { margin: 0; font-size: 1.05rem; line-height: 1.5; }
+
+.triage-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.triage-reveal { margin-top: 0.5rem; }
+
+.triage-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+.triage-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 0.3rem;
+  border-radius: 12px;
+  background: var(--background);
+  text-align: center;
+}
+.triage-stat__num { font-size: 1.25rem; font-weight: 800; }
+.triage-stat__label { font-size: 0.7rem; color: var(--text-muted); }
+
+.triage-review { display: grid; gap: 0.6rem; }
+.triage-review__item { padding: 0.85rem 1rem; }
+.triage-review__head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+.triage-review__text { font-style: italic; margin: 0.5rem 0 0.3rem; font-size: 0.92rem; }
+.triage-review__why { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+.chip-scam { background: var(--scam-bg); color: var(--scam); border-color: var(--scam); }
+.chip-safe { background: var(--safe-bg); color: var(--safe); border-color: var(--safe); }
+
+@media (max-width: 520px) {
+  .triage-scoreboard { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Study deck flashcards ─────────────────────────────────────────────── */
+.flashcard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.flashcard {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  perspective: 1200px;
+}
+/* Grid-stacking flip: both faces share one cell so the card auto-sizes to the
+   taller face — no fixed height, no text overflowing the card boundary. */
+.flashcard__inner {
+  display: grid;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+.flashcard.is-flipped .flashcard__inner { transform: rotateY(180deg); }
+.flashcard__face {
+  grid-area: 1 / 1 / 2 / 2;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.1rem;
+  border-radius: 16px;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--glass-border, rgba(0,0,0,0.08));
+  box-shadow: var(--shadow-card, 0 4px 14px rgba(0,0,0,0.06));
+  text-align: left;
+  min-height: 0;
+}
+.flashcard__back { transform: rotateY(180deg); }
+.flashcard__example { font-style: italic; margin: 0.2rem 0; line-height: 1.45; }
+.flashcard__hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.6rem; }
+.flashcard__flags { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--text-muted); }
+.flashcard__flags li { margin-bottom: 0.2rem; }
+
+/* ── Lesson reader ─────────────────────────────────────────────────────── */
+.lesson-view { max-width: 760px; }
+.lesson-intro { color: var(--ink, inherit); }
+.lesson-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: var(--brand, #6b7cff);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.lesson-example {
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid var(--brand, #6b7cff);
+  background: var(--brand-soft, rgba(0,0,0,0.03));
+  border-radius: 0 10px 10px 0;
+}
+
+/* ── Practice drill options ────────────────────────────────────────────── */
+.drill-message {
+  margin: 0.5rem 0 0.85rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--background);
+  border-radius: 12px;
+  line-height: 1.5;
+}
+.drill-options { display: grid; gap: 0.5rem; }
+@media (min-width: 560px) {
+  .drill-options { grid-template-columns: 1fr 1fr; }
+  .drill-options > :first-child { grid-column: 1 / -1; }
+}
+.drill-options__risky {
+  background: transparent !important;
+  border: 1px solid var(--rust) !important;
+  color: var(--rust) !important;
+}
+.drill-options__risky:hover { background: var(--scam-bg) !important; }
+
+/* ── Inline button spinner ─────────────────────────────────────────────── */
+.btn-spinner {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  vertical-align: -0.12em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-spinner { animation-duration: 1ms; }
+}
+
+.inbox-tabs { display: inline-flex; gap: 0.4rem; }
+
+.fcal__detail-message {
+  margin: 0.85rem 0 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--background);
+  border-radius: 12px;
+  border-left: 3px solid var(--brand, #6b7cff);
+}
+.fcal__detail-message p { margin: 0; font-style: italic; line-height: 1.5; font-size: 0.92rem; }
+
+/* ── Inbox detail modal ────────────────────────────────────────────────── */
+.inbox-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(20, 16, 12, 0.5);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.inbox-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  padding: 1.5rem;
+  border-radius: var(--radius-lg, 22px);
+}
+.inbox-modal__close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--oat, rgba(0,0,0,0.06));
+  color: var(--ink, inherit);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.inbox-modal__close:hover { background: var(--cream, rgba(0,0,0,0.1)); }
+
+/* ── Guest scan result modal (landing page) ────────────────────────────── */
+.scan-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(20, 16, 12, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1rem, 5vh, 4rem) 1rem;
+  overflow-y: auto;
+}
+.scan-modal {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  border-radius: var(--radius-lg, 24px);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-warm, 0 20px 60px rgba(0,0,0,0.25));
+  margin: auto;
+}
+.scan-modal__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--oat, rgba(0,0,0,0.06));
+  color: var(--ink, inherit);
+  cursor: pointer;
+  z-index: 2;
+}
+.scan-modal__close:hover { background: var(--cream, rgba(0,0,0,0.1)); }
+.scan-modal__cta {
+  margin-top: 0.85rem;
+  padding: 1rem;
+  border-radius: 12px;
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flashcard__inner { transition: none; }
+}
+
 .match-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -957,7 +1249,7 @@ h1, h2, h3, .font-display {
 
 /* ------------------------------------------------------- Analysis */
 
-.analysis-shell { max-width: 1040px; }
+.analysis-shell { max-width: 1400px; }
 
 .analysis-header {
   margin-bottom: 1.1rem;
@@ -1976,7 +2268,7 @@ h1, h2, h3, .font-display {
 /* ======================================================= Warm & Trusted screens */
 
 .warm-shell {
-  max-width: 1280px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 0 1.25rem 3rem;
 }
@@ -4362,7 +4654,7 @@ h1, h2, h3, .font-display {
 
 /* Family calendar — Google/Outlook-style */
 .calendar-page {
-  max-width: 1400px;
+  max-width: 1400px;  /* unified content width across all tabs */
 }
 
 .fcal__layout {
@@ -4808,6 +5100,14 @@ h1, h2, h3, .font-display {
   max-height: calc(100vh - 2rem);
   overflow-y: auto;
   padding: 1.25rem;
+}
+
+/* These dialogs use the .card class but are centered with a transform — the
+   generic .card:hover lift would override that and make the dialog jump. */
+.fcal__detail:hover,
+.fcal__modal:hover {
+  transform: translate(-50%, -50%);
+  box-shadow: var(--shadow-warm);
 }
 
 .fcal__detail-bar {

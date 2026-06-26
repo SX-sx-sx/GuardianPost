@@ -56,6 +56,12 @@ class Settings(BaseSettings):
     # Set True in production (HTTPS) so session/CSRF cookies require TLS
     cookie_secure: bool = False
 
+    # Safety-profile (analysis) cache: how long a generated profile stays fresh,
+    # and how often the background warmer regenerates expiring entries.
+    analysis_cache_ttl_minutes: int = 360       # 6 hours
+    analysis_warm_interval_minutes: int = 15    # background refresh sweep cadence
+    analysis_warm_enabled: bool = True
+
     @property
     def origins_list(self) -> List[str]:
         from urllib.parse import urlparse
